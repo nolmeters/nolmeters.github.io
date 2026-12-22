@@ -3,10 +3,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule: # jam UTC, WIB = UTC+7
-    - cron: '20 13 * * *' # 20.20 WIB
-    - cron: '20 16 * * *' # 23.20 WIB
-    - cron: '10 1 * * *' # 08.10 WIB
+  schedule: # jam UTC, WIB = UTC+7. GitHub kadang telat atau melewatkan jadwal, jadi dicek sering-sering
+    - cron: '7,17,27,37,47,57 10-16 * * *' # tiap 10 menit, 17.00-23.59 WIB
+    - cron: '37 0-9,17-23 * * *' # sejam sekali di luar itu
 permissions:
   contents: write
   pages: write
@@ -30,14 +29,18 @@ jobs:
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
       - name: Simpan daftar video
+        id: simpan
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.json
-          git diff --cached --quiet || { git commit -qm "Update data dari YouTube"; git pull -q --rebase; git push -q; }
+          git diff --cached --quiet || { git commit -qm "Update data dari YouTube"; git pull -q --rebase; git push -q; echo "ubah=ya" >> "$GITHUB_OUTPUT"; }
+      # Cek terjadwal yang nggak nemu perubahan berhenti di sini
       - id: pages
+        if: github.event_name != 'schedule' || steps.simpan.outputs.ubah == 'ya'
         uses: actions/configure-pages@v6
       - name: Rakit halaman dan gambar pratinjau
+        if: steps.pages.outcome == 'success'
         run: |
           node build.mjs
           google-chrome --headless=new --no-sandbox --hide-scrollbars --force-device-scale-factor=1 --virtual-time-budget=8000 --window-size=1200,630 --screenshot=og.png "file://$PWD/_og.html" || echo "::warning::Gambar pratinjau gagal dibuat"
@@ -45,9 +48,11 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v5
+        if: steps.pages.outcome == 'success'
         with:
           path: _site
       - id: terbit
+        if: steps.pages.outcome == 'success'
         uses: actions/deploy-pages@v5
       - if: steps.cek.outcome == 'failure'
         run: echo "::error::Website tayang, tapi cek YouTube gagal"; exit 1

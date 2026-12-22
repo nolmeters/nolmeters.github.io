@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.terbit.outputs.page_url }}
+      url: ${{ steps.terbit.outputs.page_url || steps.ulang.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -34,8 +34,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.json
-          git diff --cached --quiet || { git commit -qm "Update data dari YouTube"; git pull -q --rebase; git push -q; echo "ubah=ya" >> "$GITHUB_OUTPUT"; }
-      # Cek terjadwal yang nggak nemu perubahan berhenti di sini
+          git diff --cached --quiet || { git commit -qm "Update data dari YouTube"; git pull -q --rebase; git push -q; }
+          # Bandingkan yang tayang dengan isi repo, jadi penerbitan yang gagal dicoba lagi di cek berikutnya
+          [ "$(curl -sL --max-time 20 https://nolmeters.github.io/versi.txt)" = "$(git rev-parse HEAD)" ] || echo "ubah=ya" >> "$GITHUB_OUTPUT"
+      # Cek terjadwal berhenti di sini kalau yang tayang sudah paling baru
       - id: pages
         if: github.event_name != 'schedule' || steps.simpan.outputs.ubah == 'ya'
         uses: actions/configure-pages@v6
@@ -45,6 +47,7 @@ jobs:
           node build.mjs
           google-chrome --headless=new --no-sandbox --hide-scrollbars --force-device-scale-factor=1 --virtual-time-budget=8000 --window-size=1200,630 --screenshot=og.png "file://$PWD/_og.html" || echo "::warning::Gambar pratinjau gagal dibuat"
           node build.mjs
+          git rev-parse HEAD > _site/versi.txt
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v5
@@ -53,6 +56,13 @@ jobs:
           path: _site
       - id: terbit
         if: steps.pages.outcome == 'success'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      # Kadang GitHub belum nemu berkas yang baru diunggah, jadi tunggu lalu coba sekali lagi
+      - if: steps.terbit.outcome == 'failure'
+        run: sleep 30
+      - id: ulang
+        if: steps.terbit.outcome == 'failure'
         uses: actions/deploy-pages@v5
       - if: steps.cek.outcome == 'failure'
         run: echo "::error::Website tayang, tapi cek YouTube gagal"; exit 1

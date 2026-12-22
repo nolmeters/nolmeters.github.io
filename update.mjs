@@ -47,6 +47,34 @@ export function gabung(data, video) {
   return ubah;
 }
 
+// Deskripsi part berisi "A. ... B. ... C. ...", dan deskripsi part berikutnya menyebut "Kalian milih A".
+export const opsi = ket => {
+  const o = Object.fromEntries([...ket.matchAll(/^[^\p{L}\p{N}\n]*([ABC])[.):]\s*(.+)$/gmu)].map(m => [m[1], bersih(m[2])]));
+  return o.A && o.B && o.C ? { A: o.A, B: o.B, C: o.C } : null;
+};
+export const menang = teks => teks.match(/\bkalian\s+(?:yang\s+)?(?:milih|pilih|memilih)\s+([ABC])\b/i)?.[1].toUpperCase();
+const kecil = t => t[0].toLowerCase() + t.slice(1);
+export const bulat = n => (n >= 1e6 ? `${String(Math.floor(n / 1e5) / 10).replace('.', ',')} juta` : n >= 1e4 ? `${Math.floor(n / 1e3)} ribu` : '');
+
+// Segarkan jumlah penonton, hasil vote, pilihan yang sedang divote, dan video terbaru.
+export function segarkan(data, video) {
+  const cari = new Map(video.map(v => [v.id, v]));
+  for (const s of data.seri) {
+    s.part.forEach((p, i) => {
+      const v = cari.get(p.id), lalu = s.part[i - 1];
+      if (!v) return;
+      if (bulat(v.tonton)) p.tonton = bulat(v.tonton);
+      const huruf = menang(`${v.judul}\n${v.ket}`), isi = lalu && opsi(cari.get(lalu.id)?.ket ?? '')?.[huruf];
+      if (lalu && !lalu.pilih && isi) lalu.pilih = { huruf, teks: kecil(isi) };
+    });
+    const vote = s.tamat ? null : opsi(cari.get(s.part.at(-1)?.id)?.ket ?? '');
+    if (vote) s.vote = vote; else delete s.vote;
+  }
+  for (const l of data.lepas) if (cari.has(l.id) && bulat(cari.get(l.id).tonton)) l.tonton = bulat(cari.get(l.id).tonton);
+  const baru = [...video].sort((a, b) => b.tayang.localeCompare(a.tayang))[0];
+  if (baru) data.terbaru = baru.id;
+}
+
 const detik = d => { const m = d.match(/P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/); return (+m[1] || 0) * 86400 + (+m[2] || 0) * 3600 + (+m[3] || 0) * 60 + (+m[4] || 0); };
 
 export async function ambil(channel, kunci, minta = fetch) {
@@ -61,19 +89,23 @@ export async function ambil(channel, kunci, minta = fetch) {
   const isi = (await api('playlistItems', { part: 'snippet,status,contentDetails', playlistId: uploads, maxResults: 50 })).items
     .filter(i => i.status.privacyStatus === 'public');
   if (!isi.length) return [];
-  const lama = await api('videos', { part: 'contentDetails', id: isi.map(i => i.contentDetails.videoId).join(','), maxResults: 50 });
-  const durasi = new Map(lama.items.map(i => [i.id, detik(i.contentDetails.duration)]));
-  return isi.filter(i => durasi.has(i.contentDetails.videoId)).map(i => ({
-    id: i.contentDetails.videoId, judul: i.snippet.title,
-    tayang: i.contentDetails.videoPublishedAt ?? i.snippet.publishedAt, detik: durasi.get(i.contentDetails.videoId),
+  const info = await api('videos', { part: 'contentDetails,statistics', id: isi.map(i => i.contentDetails.videoId).join(','), maxResults: 50 });
+  const rinci = new Map(info.items.map(i => [i.id, i]));
+  return isi.filter(i => rinci.has(i.contentDetails.videoId)).map(i => ({
+    id: i.contentDetails.videoId, judul: i.snippet.title, ket: i.snippet.description ?? '',
+    tayang: i.contentDetails.videoPublishedAt ?? i.snippet.publishedAt,
+    detik: detik(rinci.get(i.contentDetails.videoId).contentDetails.duration),
+    tonton: Number(rinci.get(i.contentDetails.videoId).statistics?.viewCount ?? 0),
   }));
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const kunci = process.env.YT_API_KEY;
   if (!kunci) { console.log('::warning::YT_API_KEY belum dipasang, jadi update otomatis dilewati.'); process.exit(0); }
-  const data = JSON.parse(await readFile('data.json', 'utf8'));
-  const ubah = gabung(data, await ambil(data.channel, kunci));
-  if (ubah.length) await writeFile('data.json', JSON.stringify(data, null, 2) + '\n');
-  console.log(ubah.length ? 'Ditambahkan:\n- ' + ubah.join('\n- ') : 'Nggak ada video baru.');
+  const awal = await readFile('data.json', 'utf8'), data = JSON.parse(awal);
+  const video = await ambil(data.channel, kunci), ubah = gabung(data, video);
+  segarkan(data, video);
+  const akhir = JSON.stringify(data, null, 2) + '\n';
+  if (akhir !== awal) await writeFile('data.json', akhir);
+  console.log(`${video.length} video terbaca.`, ubah.length ? 'Ditambahkan:\n- ' + ubah.join('\n- ') : 'Nggak ada video baru.');
 }

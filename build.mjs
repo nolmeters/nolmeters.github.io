@@ -33,15 +33,15 @@ const seri = data.seri.map((s, i) => {
   else if (kotak) part.push(`    <a class="ep" href="${daftar(s)}" ${luar}><span class="all i">${main(34, 38)}Putar semua part</span></a>`);
   // Hasil vote baru ditampilkan setelah part lanjutannya tayang, biar nggak bocor duluan.
   const jejak = s.part.filter(p => p.pilih && p.no < akhir);
-  if (jejak.length) part.push(`    <div class="jejak"><b class="i">Pilihan kalian</b><ol>${jejak.map(p => `<li><small>Part ${p.no}</small>${bulatan(p.pilih.huruf)}<span>${e(p.pilih.teks)}</span></li>`).join('')}</ol></div>`);
-  return `<section class="band seri" id="${slug(s.nama)}" style="background:${e(s.warna)}">
+  const vote = jejak.length ? `\n  <div class="jejak"><b class="i">Pilihan kalian</b><ol>${jejak.map(p => `<li><small>Part ${p.no}</small>${bulatan(p.pilih.huruf)}<span>${e(p.pilih.teks)}</span></li>`).join('')}</ol></div>` : '';
+  return `<section class="band seri${part.length > 3 ? ' banyak' : ''}" id="${slug(s.nama)}" style="background:${e(s.warna)}">
   <div class="txt">
     <h2>${huruf(i) && `<span class="l ${'abc'[i]}">${huruf(i)}</span>`}${e(s.nama)}</h2>
     <p>${e(s.teks)}</p>${s.playlist && (!kotak || !s.tamat) ? `\n    <a class="pill i" href="${daftar(s)}" ${luar}>${main(16, 18)}Putar semua part</a>` : ''}
   </div>
   <div class="eps${s.part.length < 3 && !s.tamat ? ' two' : ''}">
 ${part.join('\n')}
-  </div>
+  </div>${vote}
 </section>`;
 }).join('\n\n');
 
@@ -56,7 +56,7 @@ if (data.lepas.length === 1) {
   </div>
 </section>`;
 } else if (data.lepas.length) {
-  lepas = `<section class="band seri" id="video-lain" style="background:#b3202a">
+  lepas = `<section class="band seri${data.lepas.length > 3 ? ' banyak' : ''}" id="video-lain" style="background:#b3202a">
   <div class="txt"><h2>Video lain</h2><p>Cerita yang berdiri sendiri, nggak perlu nonton dari Part 1.</p></div>
   <div class="eps">
 ${data.lepas.map(v => `    <a class="ep${v.panjang ? ' lebar' : ''}" href="${tonton(v)}" ${luar}>${gambar(v, true)}<span>${e(v.judul)}</span>${views(v)}</a>`).join('\n')}

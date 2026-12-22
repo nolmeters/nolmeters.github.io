@@ -1,0 +1,79 @@
+// Ambil daftar video terbaru dari YouTube, lalu masukkan part baru ke data.json.
+// Butuh YT_API_KEY (YouTube Data API v3), disimpan di Settings > Secrets repo ini.
+import { readFile, writeFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+
+const WARNA = ['#4a1030', '#0f3a34', '#3b2608', '#241d4a', '#16307a', '#0d2530'];
+const norm = t => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const rapi = t => (t === t.toUpperCase() ? t.toLowerCase().replace(/(^|\s)\p{L}/gu, c => c.toUpperCase()) : t).trim();
+const bersih = t => t.replace(/#[\p{L}\p{N}_]+/gu, '').replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
+
+// "Judul umpan | Nama Seri Part 3 TAMAT" -> { seri, no, tamat, umpan }
+export function baca(judulAsli, seriAda) {
+  const judul = bersih(judulAsli), bagian = judul.split('|').map(s => s.trim()).filter(Boolean);
+  const no = Number(judul.match(/\bpart\s*(\d+)/i)?.[1]) || null, tamat = /\btamat\b/i.test(judul);
+  const kenal = seriAda.find(s => ` ${norm(judul)} `.includes(` ${norm(s.nama)} `));
+  let seri = kenal?.nama;
+  if (!seri && bagian.length > 1) seri = bagian.at(-1).match(/^(.+?)[\s:,-]*\b(?:part\s*\d+|tamat)\b/i)?.[1];
+  const umpan = bagian.find(b => !seri || !norm(b).includes(norm(seri))) ?? judul;
+  return { seri: seri && (kenal ? seri : rapi(seri)), no, tamat, umpan };
+}
+
+// video: [{ id, judul, tayang, detik }]. Mengembalikan daftar perubahan; data diubah langsung.
+export function gabung(data, video) {
+  const punya = new Set([...data.seri.flatMap(s => s.part), ...data.lepas].map(v => v.id));
+  const ubah = [];
+  for (const v of [...video].sort((a, b) => a.tayang.localeCompare(b.tayang))) {
+    if (punya.has(v.id)) continue;
+    const { seri: nama, no, tamat, umpan } = baca(v.judul, data.seri), panjang = v.detik > 180;
+    if (!nama || panjang) {
+      data.lepas.unshift({ id: v.id, judul: umpan, ...(panjang && { panjang }) });
+      ubah.push(`Video lain: ${umpan}`);
+      continue;
+    }
+    let s = data.seri.find(x => x.nama === nama);
+    if (!s) {
+      const dipakai = data.seri.slice(0, 3).map(x => x.warna);
+      s = { nama, warna: WARNA.find(w => !dipakai.includes(w)), teks: umpan, tamat: false, part: [] };
+      data.seri.unshift(s);
+    }
+    const nomor = no ?? Math.max(0, ...s.part.map(p => p.no)) + 1;
+    s.part = s.part.filter(p => p.no !== nomor); // upload ulang menggantikan yang lama
+    s.part.push({ no: nomor, id: v.id, judul: umpan });
+    s.part.sort((a, b) => a.no - b.no);
+    if (tamat) s.tamat = true;
+    ubah.push(`${nama} Part ${nomor}${tamat ? ' (tamat)' : ''}`);
+  }
+  return ubah;
+}
+
+const detik = d => { const m = d.match(/P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/); return (+m[1] || 0) * 86400 + (+m[2] || 0) * 3600 + (+m[3] || 0) * 60 + (+m[4] || 0); };
+
+export async function ambil(channel, kunci, minta = fetch) {
+  const api = async (jalur, q) => {
+    const r = await minta(`https://www.googleapis.com/youtube/v3/${jalur}?${new URLSearchParams(q)}`, { headers: { 'X-goog-api-key': kunci } });
+    if (!r.ok) throw new Error(`YouTube menjawab ${r.status} untuk ${jalur}`);
+    return r.json();
+  };
+  const ch = await api('channels', { part: 'contentDetails', forHandle: channel });
+  const uploads = ch.items?.[0]?.contentDetails.relatedPlaylists.uploads;
+  if (!uploads) throw new Error(`Channel ${channel} tidak ketemu`);
+  const isi = (await api('playlistItems', { part: 'snippet,status,contentDetails', playlistId: uploads, maxResults: 50 })).items
+    .filter(i => i.status.privacyStatus === 'public');
+  if (!isi.length) return [];
+  const lama = await api('videos', { part: 'contentDetails', id: isi.map(i => i.contentDetails.videoId).join(','), maxResults: 50 });
+  const durasi = new Map(lama.items.map(i => [i.id, detik(i.contentDetails.duration)]));
+  return isi.filter(i => durasi.has(i.contentDetails.videoId)).map(i => ({
+    id: i.contentDetails.videoId, judul: i.snippet.title,
+    tayang: i.contentDetails.videoPublishedAt ?? i.snippet.publishedAt, detik: durasi.get(i.contentDetails.videoId),
+  }));
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  const kunci = process.env.YT_API_KEY;
+  if (!kunci) { console.log('::warning::YT_API_KEY belum dipasang, jadi update otomatis dilewati.'); process.exit(0); }
+  const data = JSON.parse(await readFile('data.json', 'utf8'));
+  const ubah = gabung(data, await ambil(data.channel, kunci));
+  if (ubah.length) await writeFile('data.json', JSON.stringify(data, null, 2) + '\n');
+  console.log(ubah.length ? 'Ditambahkan:\n- ' + ubah.join('\n- ') : 'Nggak ada video baru.');
+}

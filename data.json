@@ -1,5 +1,6 @@
 {
   "channel": "@nolmeters",
+  "terbaru": "1Xdj604N694",
   "seri": [
     {
       "nama": "Wajib Lapor",
@@ -7,20 +8,19 @@
       "teks": "Pak RT datang malam-malam nagih lapor tamu 1x24 jam. Katanya, tamu di rumah ini gue sendiri.",
       "tamat": false,
       "part": [
-        { "no": 1, "id": "0nsCjUMkNXc", "judul": "Pak RT bilang gue tamu di rumah gue sendiri" },
-        { "no": 2, "id": "1Xdj604N694", "judul": "Pak RT-nya Ternyata Tamu dari 1962" }
+        { "no": 1, "id": "0nsCjUMkNXc", "judul": "Pak RT bilang gue tamu di rumah gue sendiri", "pilih": { "huruf": "B", "teks": "baca bukunya dulu" } },
+        { "no": 2, "id": "1Xdj604N694", "judul": "Pak RT-nya Ternyata Tamu dari 1962", "pilih": { "huruf": "C", "teks": "kabur lewat jendela" } }
       ]
     },
     {
       "nama": "Titip Sampe Pagi",
       "warna": "#16307a",
       "teks": "Jam 2 malem ada yang parkir di kamar gue. Ditutup terpal, dan karcisnya jangan sampe ilang.",
-      "catatan": "Part 1 udah ditonton lebih dari 2,9 juta kali di YouTube.",
       "playlist": "PLbHup7fSqADA",
       "tamat": true,
       "part": [
-        { "no": 1, "id": "L6oR2hoIG0k", "judul": "Jam 2 malem ada yang parkir di kamar gue" },
-        { "no": 2, "id": "4RSBhmQYz0s", "judul": "Gue buka terpalnya. Isinya gue sendiri." },
+        { "no": 1, "id": "L6oR2hoIG0k", "judul": "Jam 2 malem ada yang parkir di kamar gue", "pilih": { "huruf": "C", "teks": "buka terpalnya" } },
+        { "no": 2, "id": "4RSBhmQYz0s", "judul": "Gue buka terpalnya. Isinya gue sendiri.", "pilih": { "huruf": "C", "teks": "sobek jadi dua" } },
         { "no": 3, "id": "IosGPLpGePs", "judul": "Karcisnya gue sobek. Kok tangan gue yang ilang?" }
       ]
     },
@@ -31,10 +31,10 @@
       "playlist": "PLeZnGVe3ni5g",
       "tamat": true,
       "part": [
-        { "no": 1, "id": "uPzuZg1Ei18", "judul": "Lewat jam 1 malem, toko ini cuma boleh nerima 4 pelanggan." },
-        { "no": 2, "id": "d0MdIm6H55g", "judul": "Kalian nyuruh gue scan barangnya. Ternyata barang ketiganya gue." },
-        { "no": 3, "id": "IdU4lVX1Gpo", "judul": "Bagas udah pulang. Sekarang lo yang jaga kasir." },
-        { "no": 4, "id": "3Gevyj2artU", "judul": "Kalian milih C. Jadi gue tulis nama temen kalian." },
+        { "no": 1, "id": "uPzuZg1Ei18", "judul": "Lewat jam 1 malem, toko ini cuma boleh nerima 4 pelanggan.", "pilih": { "huruf": "A", "teks": "scan barangnya" } },
+        { "no": 2, "id": "d0MdIm6H55g", "judul": "Kalian nyuruh gue scan barangnya. Ternyata barang ketiganya gue.", "pilih": { "huruf": "C", "teks": "ganti pake nama lo" } },
+        { "no": 3, "id": "IdU4lVX1Gpo", "judul": "Bagas udah pulang. Sekarang lo yang jaga kasir.", "pilih": { "huruf": "C", "teks": "tulis nama temen lo" } },
+        { "no": 4, "id": "3Gevyj2artU", "judul": "Kalian milih C. Jadi gue tulis nama temen kalian.", "pilih": { "huruf": "A", "teks": "selametin temen lo" } },
         { "no": 5, "id": "q1yThumzKC4", "judul": "Dan ending ini kalian yang nentuin." }
       ]
     }

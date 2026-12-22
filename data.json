@@ -14,7 +14,12 @@
           "judul": "Remedial Sendirian Jam 11 Malam, Tapi Pesertanya Ada 2 | REMEDIAL Part 1",
           "tonton": "25 ribu"
         }
-      ]
+      ],
+      "vote": {
+        "A": "Kasih pulpennya",
+        "B": "Pura-pura nggak denger",
+        "C": "Nengok ke belakang"
+      }
     },
     {
       "nama": "Wajib Lapor",

@@ -6,6 +6,8 @@ import { pathToFileURL } from 'node:url';
 const WARNA = ['#4a1030', '#0f3a34', '#3b2608', '#241d4a', '#16307a', '#0d2530'];
 const norm = t => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const rapi = t => (t === t.toUpperCase() ? t.toLowerCase().replace(/(^|\s)\p{L}/gu, c => c.toUpperCase()) : t).trim();
+// Emoji huruf seperti 🅰 🅱 🅲 atau Ⓐ dibaca sebagai "A. "
+const huruf = t => t.replace(/([\u{1F170}-\u{1F172}]|[\u{1F150}-\u{1F152}]|[\u{1F130}-\u{1F132}]|[\u{24B6}-\u{24B8}])\u{FE0F}?[.):]?[ \t]*/gu, (_, c) => { const n = c.codePointAt(0); return 'ABC'[n < 0x3000 ? n - 0x24b6 : (n - 0x1f130) % 32] + '. '; });
 const bersih = t => t.replace(/#[\p{L}\p{N}_]+/gu, '').replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
 
 // "Judul umpan | Nama Seri Part 3 TAMAT" -> { seri, no, tamat, umpan }
@@ -15,11 +17,17 @@ export function baca(judulAsli, seriAda) {
   const kenal = seriAda.find(s => ` ${norm(judul)} `.includes(` ${norm(s.nama)} `));
   let seri = kenal?.nama;
   if (!seri && bagian.length > 1) seri = bagian.at(-1).match(/^(.+?)[\s:,-]*\b(?:part\s*\d+|tamat)\b/i)?.[1];
-  const umpan = bagian.find(b => !seri || !norm(b).includes(norm(seri))) ?? judul;
+  const umpan = bagian.find(b => !seri || !norm(b).includes(norm(seri)) || !/\b(?:part\s*\d+|tamat)\b/i.test(b)) ?? judul;
   return { seri: seri && (kenal ? seri : rapi(seri)), no, tamat, umpan };
 }
 
-// video: [{ id, judul, tayang, detik }]. Mengembalikan daftar perubahan; data diubah langsung.
+// Kalimat pembuka seri baru: dua kalimat pertama dari paragraf cerita terpanjang di deskripsi.
+export const ringkas = ket => {
+  const p = ket.split(/\n\s*\n/).filter(t => !/[#@]|https?:|^[^\p{L}\p{N}\n]*[A-C][.):]/mu.test(huruf(t))).map(bersih).sort((a, b) => b.length - a.length)[0] ?? '';
+  return p.length < 40 ? '' : (p.match(/[^.!?]+[.!?]+/g) ?? [p]).slice(0, 2).join('').trim();
+};
+
+// video: [{ id, judul, tayang, detik, ket }]. Mengembalikan daftar perubahan; data diubah langsung.
 export function gabung(data, video) {
   const punya = new Set([...data.seri.flatMap(s => s.part), ...data.lepas].map(v => v.id));
   const ubah = [];
@@ -34,7 +42,7 @@ export function gabung(data, video) {
     let s = data.seri.find(x => x.nama === nama);
     if (!s) {
       const dipakai = data.seri.slice(0, 3).map(x => x.warna);
-      s = { nama, warna: WARNA.find(w => !dipakai.includes(w)), teks: umpan, tamat: false, part: [] };
+      s = { nama, warna: WARNA.find(w => !dipakai.includes(w)), teks: ringkas(v.ket ?? '') || umpan, tamat: false, part: [] };
       data.seri.unshift(s);
     }
     const nomor = no ?? Math.max(0, ...s.part.map(p => p.no)) + 1;
@@ -47,12 +55,12 @@ export function gabung(data, video) {
   return ubah;
 }
 
-// Deskripsi part berisi "A. ... B. ... C. ...", dan deskripsi part berikutnya menyebut "Kalian milih A".
+// Deskripsi part berisi "A. ... B. ... C. ..." (boleh pakai emoji huruf), dan deskripsi part berikutnya menyebut "Kalian milih A".
 export const opsi = ket => {
-  const o = Object.fromEntries([...ket.matchAll(/^[^\p{L}\p{N}\n]*([ABC])[.):]\s*(.+)$/gmu)].map(m => [m[1], bersih(m[2])]));
+  const o = Object.fromEntries([...huruf(ket).matchAll(/^[^\p{L}\p{N}\n]*([ABC])[.):]\s*(.+)$/gmu)].map(m => [m[1], bersih(m[2])]));
   return o.A && o.B && o.C ? { A: o.A, B: o.B, C: o.C } : null;
 };
-export const menang = teks => teks.match(/\bkalian\s+(?:yang\s+)?(?:milih|pilih|memilih)\s+([ABC])\b/i)?.[1].toUpperCase();
+export const menang = teks => huruf(teks).match(/\b(?:kalian\s+(?:yang\s+|paling banyak\s+)?(?:milih|pilih|memilih)|menang(?:nya)?|hasil vote(?:\s+part\s*\d+)?)\s*:?\s+([ABC])\b(?!\s*(?:,|\/|atau)[\s,]*(?:atau\s+)?[ABC]\b)/i)?.[1].toUpperCase();
 const kecil = t => t[0].toLowerCase() + t.slice(1);
 export const bulat = n => (n >= 1e6 ? `${String(Math.floor(n / 1e5) / 10).replace('.', ',')} juta` : n >= 1e4 ? `${Math.floor(n / 1e3)} ribu` : '');
 

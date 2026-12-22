@@ -5,13 +5,13 @@
     {
       "nama": "Remedial",
       "warna": "#4a1030",
-      "teks": "Remedial Sendirian Jam 11 Malam, Tapi Pesertanya Ada 2 | REMEDIAL Part 1",
+      "teks": "Gue remedial sendirian jam 11 malem. Tiap gue salah jawab, yang duduk di bangku belakang maju satu bangku.",
       "tamat": false,
       "part": [
         {
           "no": 1,
           "id": "MCt3YsgM-_E",
-          "judul": "Remedial Sendirian Jam 11 Malam, Tapi Pesertanya Ada 2 | REMEDIAL Part 1",
+          "judul": "Remedial Sendirian Jam 11 Malam, Tapi Pesertanya Ada 2", "pilih": { "huruf": "A", "teks": "kasih pulpennya" },
           "tonton": "25 ribu"
         }
       ],

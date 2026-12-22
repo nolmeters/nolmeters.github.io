@@ -1,12 +1,26 @@
 {
   "channel": "@nolmeters",
-  "terbaru": "1Xdj604N694",
+  "terbaru": "MCt3YsgM-_E",
   "seri": [
+    {
+      "nama": "Remedial",
+      "warna": "#4a1030",
+      "teks": "Remedial Sendirian Jam 11 Malam, Tapi Pesertanya Ada 2 | REMEDIAL Part 1",
+      "tamat": false,
+      "part": [
+        {
+          "no": 1,
+          "id": "MCt3YsgM-_E",
+          "judul": "Remedial Sendirian Jam 11 Malam, Tapi Pesertanya Ada 2 | REMEDIAL Part 1",
+          "tonton": "25 ribu"
+        }
+      ]
+    },
     {
       "nama": "Wajib Lapor",
       "warna": "#241d4a",
       "teks": "Pak RT datang malam-malam nagih lapor tamu 1x24 jam. Katanya, tamu di rumah ini gue sendiri.",
-      "tamat": false,
+      "tamat": true,
       "part": [
         {
           "no": 1,
@@ -16,7 +30,7 @@
             "huruf": "B",
             "teks": "baca bukunya dulu"
           },
-          "tonton": "214 ribu"
+          "tonton": "227 ribu"
         },
         {
           "no": 2,
@@ -26,14 +40,15 @@
             "huruf": "C",
             "teks": "kabur lewat jendela"
           },
-          "tonton": "36 ribu"
+          "tonton": "61 ribu"
+        },
+        {
+          "no": 3,
+          "id": "wAvl7T4s2Jc",
+          "judul": "Ternyata Gue Udah Meninggal dari 2003",
+          "tonton": "26 ribu"
         }
-      ],
-      "vote": {
-        "A": "Tulis jam keluar gue",
-        "B": "Tulis punya Pak RT dulu",
-        "C": "Kabur lewat jendela"
-      }
+      ]
     },
     {
       "nama": "Titip Sampe Pagi",
@@ -50,7 +65,7 @@
             "huruf": "C",
             "teks": "buka terpalnya"
           },
-          "tonton": "2,9 juta"
+          "tonton": "3 juta"
         },
         {
           "no": 2,
@@ -66,7 +81,7 @@
           "no": 3,
           "id": "IosGPLpGePs",
           "judul": "Karcisnya gue sobek. Kok tangan gue yang ilang?",
-          "tonton": "476 ribu"
+          "tonton": "481 ribu"
         }
       ]
     },
@@ -85,7 +100,7 @@
             "huruf": "A",
             "teks": "scan barangnya"
           },
-          "tonton": "64 ribu"
+          "tonton": "65 ribu"
         },
         {
           "no": 2,
@@ -95,7 +110,7 @@
             "huruf": "C",
             "teks": "ganti pake nama lo"
           },
-          "tonton": "265 ribu"
+          "tonton": "268 ribu"
         },
         {
           "no": 3,
@@ -121,7 +136,7 @@
           "no": 5,
           "id": "q1yThumzKC4",
           "judul": "Dan ending ini kalian yang nentuin.",
-          "tonton": "76 ribu"
+          "tonton": "77 ribu"
         }
       ]
     }
@@ -131,7 +146,7 @@
       "id": "x3GAqqHwMxc",
       "judul": "Koper Merah",
       "teks": "Video pertama Nol Meter. Di kereta malam, koper gue maju sendiri.",
-      "tonton": "49 ribu"
+      "tonton": "50 ribu"
     }
   ]
 }

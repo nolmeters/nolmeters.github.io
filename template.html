@@ -14,6 +14,8 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--ink);color:var(--paper);font:500 17px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(44px,6vw,80px);padding-inline:max(18px,calc((100% - 1160px)/2))}
+/* Layar lebar: tiap bagian pas satu layar */
+@media(min-width:900px){.band{min-height:100vh;min-height:100svh;align-content:center;padding-block:clamp(36px,7vh,80px)}}
 h1,h2,p{margin:0}
 h2,.i{font-weight:800;font-style:italic;letter-spacing:-.02em}
 h2{font-size:clamp(34px,5vw,50px);line-height:1.05;text-wrap:balance}
@@ -29,7 +31,7 @@ img{display:block;max-width:100%}
 <body>
 
 <style>
-.hero{position:relative;overflow:hidden;background:#2a0812;padding-block:18px 36px;display:grid;gap:14px;justify-items:center}
+.hero{position:relative;overflow:hidden;background:#2a0812;padding-block:18px 36px;display:grid;gap:14px;justify-items:center;align-content:center;min-height:100vh;min-height:100svh}
 .mark{position:relative;width:min(100%,370px);aspect-ratio:700/450}
 .mark svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ping{position:absolute;left:50.1%;top:33.5%;width:72%;aspect-ratio:1;margin:-36% 0 0 -36%;border:3px solid var(--red);border-radius:50%;opacity:0;animation:ping 4.5s ease-out infinite}
@@ -54,7 +56,7 @@ img{display:block;max-width:100%}
 .yt{background:var(--red);color:#fff}.tt{background:var(--paper)}.ig{background:var(--yel)}
 .next{font-size:15px;padding-top:8px}
 .next b{color:var(--yel);display:block}
-@media(min-width:900px){.hero{grid-template-columns:1.15fr .85fr;align-items:center;gap:56px;padding-block:72px}.mark{width:100%}.say>p{text-align:start;font-size:20px}.say .next{font-size:16px}.next b{display:inline}}
+@media(min-width:900px){.hero{grid-template-columns:1.15fr .85fr;align-items:center;gap:56px;padding-block:36px}.mark{width:100%}.say>p{text-align:start;font-size:20px}.say .next{font-size:16px}.next b{display:inline}}
 </style>
 <header class="band hero">
   <h1 class="mark" aria-label="Nol Meter">
@@ -109,7 +111,7 @@ img{display:block;max-width:100%}
 .abc small{display:block;font-size:15px;font-weight:500;opacity:.8}
 .l{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:var(--ink);font-size:25px;line-height:1;padding-right:2px}
 .a{background:#ff6a52}.b{background:var(--yel)}.c{background:var(--blu)}
-@media(min-width:900px){.abc{grid-template-columns:repeat(3,1fr)}.vote>div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}}
+@media(min-width:900px){.vote{gap:44px}.vote h2{font-size:64px}.vote p{font-size:20px}.vote>div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}.abc{grid-template-columns:repeat(3,1fr);gap:18px}.abc a{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:40px;min-height:clamp(220px,42vh,340px);padding:28px;border-radius:28px}.abc a:hover{transform:translateY(-6px)}.abc .l{width:104px;height:104px;font-size:56px;padding-right:5px}.abc b{font-size:30px}.abc small{font-size:17px;margin-top:6px}}
 </style>
 <section class="band vote">
   <div style="display:grid;gap:12px">
@@ -140,12 +142,12 @@ img{display:block;max-width:100%}
 .soon ul,.jejak ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .soon ul{flex-basis:100%;gap:6px}.soon li{display:flex;align-items:center;gap:10px;text-align:start;line-height:1.3}
 .soon .l,.jejak .l{width:28px;height:28px;font-size:15px;padding-right:1px}
-.jejak{grid-column:1/-1;background:#08060c80;border-radius:16px;padding:14px 18px;display:grid;gap:10px;margin-top:6px}
+.jejak{background:#08060c80;border-radius:16px;padding:14px 18px;display:grid;gap:10px;align-content:start}
 .jejak b{font-size:19px;line-height:1.2}
 .jejak li{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:10px;line-height:1.3}
 .jejak small{font-size:15px;opacity:.75;min-width:3.2em}
 .pill{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 16px;border-radius:24px;background:var(--yel);color:var(--ink);font-size:17px}
-@media(min-width:900px){.seri{grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}.txt{position:sticky;top:56px}.eps,.eps.two{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.ep{font-size:16px}.soon{grid-column:auto;flex-flow:column;justify-content:center;text-align:center;aspect-ratio:402/720;align-self:start;gap:14px}.soon ul{flex-basis:auto}.jejak ol{grid-template-columns:1fr 1fr;gap:8px 20px}.soon svg{width:110px}.all{font-size:22px}}
+@media(min-width:900px){.seri{grid-template-columns:.8fr 1.2fr;gap:20px 56px;align-items:start}.txt{grid-row:span 2}.eps,.eps.two{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:max(480px,calc((100vh - 270px)*1.675 + 36px))}.jejak{grid-column:2}.banyak .txt{grid-row:1}.banyak .jejak{grid-row:1}.banyak .eps{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(6,minmax(0,1fr));max-width:max(820px,calc((100vh - 330px)*3.35 + 90px))}.banyak .all{font-size:19px}.ep.lebar{grid-column:span 3}.ep{font-size:16px}.soon{grid-column:auto;flex-flow:column;justify-content:center;text-align:center;aspect-ratio:402/720;align-self:start;gap:14px}.soon ul{flex-basis:auto}.jejak ol{grid-template-columns:1fr 1fr;gap:8px 20px}.soon svg{width:110px}.all{font-size:22px}}
 </style>
 <!--SERI-->
 
@@ -158,7 +160,7 @@ img{display:block;max-width:100%}
 <!--LEPAS-->
 
 <style>
-footer{background:var(--ink);text-align:center;display:grid;gap:26px;justify-items:center;padding-bottom:56px!important}
+footer{background:var(--ink);text-align:center;display:grid;gap:26px;justify-items:center;align-content:center;min-height:100vh;min-height:100svh}
 .m{display:inline-block;background:var(--red);color:#fff;border-radius:99px;padding:6px 18px;font-size:22px;line-height:1.2;transform:rotate(-3deg);position:relative}
 .m::after{content:"";position:absolute;left:50%;top:calc(100% - 2px);margin-left:-9px;border:9px solid transparent;border-top:12px solid var(--red);border-bottom:0}
 footer>svg{width:min(100%,760px)}
@@ -213,6 +215,21 @@ footer nav a:hover{border-color:var(--yel);color:var(--yel)}
   };
   addEventListener('scroll',()=>{wait=wait||requestAnimationFrame(move)},{passive:true});
   addEventListener('resize',move);move();
+  // Layar lebar: begitu berhenti menggulir, geser ke bagian terdekat searah guliran, biar nggak ada potongan bagian lain
+  const lebar=matchMedia('(min-width:900px)'),pelan=matchMedia('(prefers-reduced-motion:reduce)');
+  let diamY=scrollY;
+  const pas=()=>{
+    const y=scrollY,h=innerHeight,geser=y-diamY;
+    if(!lebar.matches){diamY=y;return}
+    const b=[...document.querySelectorAll('.band')].map(e=>{const k=e.getBoundingClientRect();return[k.top+y,k.bottom+y]});
+    if(b.some(([a,z])=>a<=y+2&&z>=y+h-2)){diamY=y;return}
+    const i=b.findLastIndex(([a])=>a<=y+2),atas=Math.max(b[i][0],b[i][1]-h),bawah=b[i+1]?.[0]??atas;
+    const turun=Math.abs(geser)<h*.6&&geser?geser>0:bawah-y<y-atas;
+    scrollTo({top:turun?bawah:atas,behavior:pelan.matches?'auto':'smooth'});
+  };
+  if('onscrollend' in window)addEventListener('scrollend',pas);
+  else{let t;addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(pas,160)},{passive:true})}
+  let ubah;addEventListener('resize',()=>{clearTimeout(ubah);ubah=setTimeout(()=>{diamY=scrollY;pas()},200)});
 }
 </script>
 </body>

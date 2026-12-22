@@ -1,5 +1,5 @@
 // Rakit halaman dari template.html dan data.json ke folder _site.
-import { readFile, writeFile, cp, rm, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, cp, rm, mkdir, stat } from 'node:fs/promises';
 
 const data = JSON.parse(await readFile('data.json', 'utf8'));
 const situs = (process.env.SITE_URL ?? '').replace(/\/?$/, '/');
@@ -13,6 +13,13 @@ const main = (w, h) => `<svg width="${w}" height="${h}" viewBox="0 0 16 18" aria
 const mata = '<svg viewBox="-42 -16 84 34" aria-hidden="true"><g class="lid"><path d="M-37-11-4-2A17 17 0 0 1-37-2ZM37-11 4-2A17 17 0 0 0 37-2Z" fill="#ffd43d"/><g class="pup" fill="#08060c"><ellipse cx="-20" cy="1" rx="4.2" ry="10.5"/><ellipse cx="20" cy="1" rx="4.2" ry="10.5"/></g></g></svg>';
 const daftar = s => `https://www.youtube.com/playlist?list=${encodeURIComponent(s.playlist)}`;
 const huruf = i => (i < 3 ? 'ABC'[i] : '');
+const views = v => (v.tonton ? `<small>${e(v.tonton)} views</small>` : '');
+const bulatan = h => `<span class="l ${h.toLowerCase()} i">${h}</span>`;
+
+// Kartu paling atas: video yang terakhir tayang.
+const semua = [...data.seri.flatMap(s => s.part.map(p => ({ ...p, nama: `${s.nama} Part ${p.no}`, label: 'Part terbaru' }))), ...data.lepas.map(v => ({ ...v, nama: v.judul, judul: '', label: 'Video terbaru' }))];
+const baru = semua.find(v => v.id === data.terbaru) ?? semua[data.seri[0]?.part.length - 1] ?? semua[0];
+const terbaru = `    <a class="baru" href="${tonton(baru)}" ${luar}><img src="${sampul(baru)}" width="402" height="720" alt=""><span><small>${baru.label}</small><b class="i">${e(baru.nama)}</b>${baru.judul ? `<em>${e(baru.judul)}</em>` : ''}</span><i>${main(20, 22)}</i></a>`;
 
 const pilihan = data.seri.slice(0, 3).map((s, i) => {
   const ket = s.tamat ? `Tamat, ${s.part.length} part` : i ? 'Belum tamat' : 'Seri terbaru, belum tamat';
@@ -21,13 +28,16 @@ const pilihan = data.seri.slice(0, 3).map((s, i) => {
 
 const seri = data.seri.map((s, i) => {
   const akhir = s.part.at(-1)?.no ?? 0, kotak = s.playlist && s.part.length % 3 !== 0;
-  const part = s.part.map(p => `    <a class="ep" href="${tonton(p)}" ${luar}>${gambar(p, i > 0)}Part ${p.no}${s.tamat && p.no === akhir ? ', tamat' : ''}</a>`);
-  if (!s.tamat) part.push(`    <div class="soon">${mata}<span><b class="i">Part ${akhir + 1} nyusul</b><br>Pilihan kalian yang nentuin.</span></div>`);
+  const part = s.part.map(p => `    <a class="ep" href="${tonton(p)}" ${luar}>${gambar(p, i > 0)}<span>Part ${p.no}${s.tamat && p.no === akhir ? ', tamat' : ''}</span>${views(p)}</a>`);
+  if (!s.tamat) part.push(`    <div class="soon">${mata}<span><b class="i">Part ${akhir + 1} nyusul</b><br>${s.vote ? `Yang divote di Part ${akhir}:` : 'Pilihan kalian yang nentuin.'}</span>${s.vote ? `<ul>${'ABC'.split('').map(h => `<li>${bulatan(h)}${e(s.vote[h])}</li>`).join('')}</ul>` : ''}</div>`);
   else if (kotak) part.push(`    <a class="ep" href="${daftar(s)}" ${luar}><span class="all i">${main(34, 38)}Putar semua part</span></a>`);
+  // Hasil vote baru ditampilkan setelah part lanjutannya tayang, biar nggak bocor duluan.
+  const jejak = s.part.filter(p => p.pilih && p.no < akhir);
+  if (jejak.length) part.push(`    <div class="jejak"><b class="i">Pilihan kalian</b><ol>${jejak.map(p => `<li><small>Part ${p.no}</small>${bulatan(p.pilih.huruf)}<span>${e(p.pilih.teks)}</span></li>`).join('')}</ol></div>`);
   return `<section class="band seri" id="${slug(s.nama)}" style="background:${e(s.warna)}">
   <div class="txt">
     <h2>${huruf(i) && `<span class="l ${'abc'[i]}">${huruf(i)}</span>`}${e(s.nama)}</h2>
-    <p>${e(s.teks)}</p>${s.catatan ? `\n    <p>${e(s.catatan)}</p>` : ''}${s.playlist && (!kotak || !s.tamat) ? `\n    <a class="pill i" href="${daftar(s)}" ${luar}>${main(16, 18)}Putar semua part</a>` : ''}
+    <p>${e(s.teks)}</p>${s.playlist && (!kotak || !s.tamat) ? `\n    <a class="pill i" href="${daftar(s)}" ${luar}>${main(16, 18)}Putar semua part</a>` : ''}
   </div>
   <div class="eps${s.part.length < 3 && !s.tamat ? ' two' : ''}">
 ${part.join('\n')}
@@ -49,21 +59,25 @@ if (data.lepas.length === 1) {
   lepas = `<section class="band seri" id="video-lain" style="background:#b3202a">
   <div class="txt"><h2>Video lain</h2><p>Cerita yang berdiri sendiri, nggak perlu nonton dari Part 1.</p></div>
   <div class="eps">
-${data.lepas.map(v => `    <a class="ep${v.panjang ? ' lebar' : ''}" href="${tonton(v)}" ${luar}>${gambar(v, true)}${e(v.judul)}</a>`).join('\n')}
+${data.lepas.map(v => `    <a class="ep${v.panjang ? ' lebar' : ''}" href="${tonton(v)}" ${luar}>${gambar(v, true)}<span>${e(v.judul)}</span>${views(v)}</a>`).join('\n')}
   </div>
 </section>`;
 }
 
+// og.png dibuat dari _og.html di GitHub Actions. Kalau belum ada, pakai sampul video terbaru.
+const adaOg = (await stat('og.png').catch(() => null))?.size > 5000;
 const og = situs === '/' ? '' : `<meta property="og:title" content="Nol Meter">
 <meta property="og:description" content="Horor animasi POV. Kalian yang tentuin jalan ceritanya.">
 <meta property="og:url" content="${e(situs)}">
-<meta property="og:image" content="${sampul(data.seri[0]?.part.at(-1) ?? data.lepas[0])}">
+<meta property="og:image" content="${adaOg ? `${e(situs)}og.png` : sampul(baru)}">
 <meta name="twitter:card" content="summary_large_image">`;
 
 let html = await readFile('template.html', 'utf8');
-for (const [tanda, isi] of Object.entries({ OG: og, PILIHAN: pilihan, SERI: seri, LEPAS: lepas })) html = html.replace(`<!--${tanda}-->`, () => isi);
+for (const [tanda, isi] of Object.entries({ OG: og, TERBARU: terbaru, PILIHAN: pilihan, SERI: seri, LEPAS: lepas })) html = html.replace(`<!--${tanda}-->`, () => isi);
 await rm('_site', { recursive: true, force: true });
 await mkdir('_site');
 await cp('favicon.svg', '_site/favicon.svg');
+if (adaOg) await cp('og.png', '_site/og.png');
 await writeFile('_site/index.html', html);
+await writeFile('_og.html', html.replace('</head>', '<style>body{overflow:hidden}.say,#ikut,.ping,body>:not(header){display:none!important}.hero{display:grid!important;grid-template-columns:1fr!important;height:630px;padding:0!important;place-items:center}.mark{width:820px!important}*{animation:none!important}</style></head>'));
 console.log(`Jadi: ${data.seri.length} seri, ${data.seri.reduce((n, s) => n + s.part.length, 0)} part, ${data.lepas.length} video lain.`);

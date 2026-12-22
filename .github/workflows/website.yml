@@ -1,0 +1,48 @@
+name: Update website
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule: # jam UTC, WIB = UTC+7
+    - cron: '20 13 * * *' # 20.20 WIB
+    - cron: '20 16 * * *' # 23.20 WIB
+    - cron: '10 1 * * *' # 08.10 WIB
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: website
+jobs:
+  website:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.terbit.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Cek video baru
+        id: cek
+        continue-on-error: true
+        run: node update.mjs
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+      - name: Simpan daftar video
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git diff --cached --quiet || { git commit -qm "Tambah video baru"; git push; }
+      - id: pages
+        uses: actions/configure-pages@v6
+      - name: Rakit halaman
+        run: node build.mjs
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: terbit
+        uses: actions/deploy-pages@v5
+      - if: steps.cek.outcome == 'failure'
+        run: echo "::error::Website tayang, tapi cek YouTube gagal"; exit 1

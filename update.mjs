@@ -21,10 +21,12 @@ export function baca(judulAsli, seriAda) {
   return { seri: seri && (kenal ? seri : rapi(seri)), no, tamat, umpan };
 }
 
-// Kalimat pembuka seri baru: dua kalimat pertama dari paragraf cerita terpanjang di deskripsi.
-export const ringkas = ket => {
-  const p = ket.split(/\n\s*\n/).filter(t => !/[#@]|https?:|^[^\p{L}\p{N}\n]*[A-C][.):]/mu.test(huruf(t))).map(bersih).sort((a, b) => b.length - a.length)[0] ?? '';
-  return p.length < 40 ? '' : (p.match(/[^.!?]+[.!?]+/g) ?? [p]).slice(0, 2).join('').trim();
+// Kalimat pembuka dari deskripsi, tanpa tagar, link, pilihan A/B/C, dan daftar bab.
+// Seri baru: dua kalimat dari paragraf terpanjang. Video panjang: tiga kalimat dari paragraf pertama.
+export const ringkas = (ket, panjang) => {
+  const p = ket.split(/\n\s*\n/).filter(t => !/[#@]|https?:|^\s*\d+:\d\d|^[^\p{L}\p{N}\n]*[A-C][.):]/mu.test(huruf(t))).map(bersih).filter(t => t.length >= 40);
+  const isi = (panjang ? p : p.sort((a, b) => b.length - a.length))[0] ?? '';
+  return (isi.match(/[^.!?]+[.!?]+/g) ?? [isi]).slice(0, panjang ? 3 : 2).join('').trim();
 };
 
 // video: [{ id, judul, tayang, detik, ket }]. Mengembalikan daftar perubahan; data diubah langsung.
@@ -62,6 +64,7 @@ export const opsi = ket => {
 };
 export const menang = teks => huruf(teks).match(/\b(?:kalian\s+(?:yang\s+|paling banyak\s+)?(?:milih|pilih|memilih)|menang(?:nya)?|hasil vote(?:\s+part\s*\d+)?)\s*:?\s+([ABC])\b(?!\s*(?:,|\/|atau)[\s,]*(?:atau\s+)?[ABC]\b)/i)?.[1].toUpperCase();
 const kecil = t => t[0].toLowerCase() + t.slice(1);
+const jam = d => [Math.floor(d / 3600), Math.floor(d / 60) % 60, d % 60].filter((n, i) => i || n).map((n, i) => (i ? String(n).padStart(2, '0') : n)).join(':');
 export const bulat = n => (n >= 1e6 ? `${String(Math.floor(n / 1e5) / 10).replace('.', ',')} juta` : n >= 1e4 ? `${Math.floor(n / 1e3)} ribu` : '');
 
 // Segarkan jumlah penonton, hasil vote, pilihan yang sedang divote, dan video terbaru.
@@ -79,7 +82,14 @@ export function segarkan(data, video) {
     if (vote) s.vote = vote; else delete s.vote;
   }
   for (const l of data.lepas) if (cari.has(l.id) && bulat(cari.get(l.id).tonton)) l.tonton = bulat(cari.get(l.id).tonton);
-  const baru = [...video].sort((a, b) => b.tayang.localeCompare(a.tayang))[0];
+  // Video panjang ikut judul dan deskripsi di YouTube, dan hilang dari website kalau dihapus atau diprivat.
+  data.lepas = data.lepas.filter(l => !l.panjang || cari.has(l.id) || video.length >= 50);
+  for (const l of data.lepas.filter(l => l.panjang && cari.has(l.id))) {
+    const v = cari.get(l.id), { umpan, no } = baca(v.judul, data.seri);
+    Object.assign(l, { judul: umpan, no: no ?? undefined, durasi: jam(v.detik), teks: ringkas(v.ket, true) });
+  }
+  const film = new Set(data.lepas.filter(l => l.panjang).map(l => l.id));
+  const baru = video.filter(v => !film.has(v.id)).sort((a, b) => b.tayang.localeCompare(a.tayang))[0];
   if (baru) data.terbaru = baru.id;
 }
 

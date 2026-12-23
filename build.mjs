@@ -16,10 +16,28 @@ const huruf = i => (i < 3 ? 'ABC'[i] : '');
 const views = v => (v.tonton ? `<small>${e(v.tonton)} views</small>` : '');
 const bulatan = h => `<span class="l ${h.toLowerCase()} i">${h}</span>`;
 
-// Kartu paling atas: video yang terakhir tayang.
-const semua = [...data.seri.flatMap(s => s.part.map(p => ({ ...p, nama: `${s.nama} Part ${p.no}`, label: 'Part terbaru' }))), ...data.lepas.map(v => ({ ...v, nama: v.judul, judul: '', label: 'Video terbaru' }))];
+// Video YouTube biasa (lebih dari 3 menit) ditonjolkan: kartu di layar pertama dan satu bagian penuh di bawahnya.
+const panjang = data.lepas.filter(v => v.panjang), pendek = data.lepas.filter(v => !v.panjang);
+const lama = v => (v.durasi ? `<span class="lama">${e(v.durasi)}</span>` : '');
+const layar = (v, malas) => `<span class="layar">${gambar(v, malas)}${lama(v)}</span>`;
+const label = v => `Video panjang${v.no ? `, Part&nbsp;${v.no}` : ''}`;
+const film = panjang[0] ? `    <a class="baru film1" href="${tonton(panjang[0])}" ${luar}>${layar(panjang[0])}<span><small>Video panjang</small><b class="i">${e(panjang[0].judul)}</b></span></a>\n` : '';
+const bioskop = !panjang[0] ? '' : `<section class="band film${panjang[1] ? ' ada' : ''}" id="video-panjang">
+  <a class="utama" href="${tonton(panjang[0])}" ${luar}>${layar(panjang[0])}<i class="putar">${main(26, 29)}</i></a>
+  <div class="txt">
+    <b class="cap i">${label(panjang[0])}</b>
+    <h2>${e(panjang[0].judul)}</h2>${panjang[0].teks ? `\n    <p>${e(panjang[0].teks)}</p>` : ''}
+    <a class="pill i" href="${tonton(panjang[0])}" ${luar}>${main(16, 18)}Tonton di YouTube</a>
+  </div>${panjang[1] ? `
+  <div class="rak">
+${panjang.slice(1, 5).map(v => `    <a href="${tonton(v)}" ${luar}>${layar(v, true)}<b>${e(v.judul)}</b></a>`).join('\n')}
+  </div>` : ''}
+</section>`;
+
+// Kartu di bawahnya: part atau video pendek yang terakhir tayang.
+const semua = [...data.seri.flatMap(s => s.part.map(p => ({ ...p, nama: `${s.nama} Part ${p.no}`, label: 'Part terbaru' }))), ...pendek.map(v => ({ ...v, nama: v.judul, judul: '', label: 'Video terbaru' }))];
 const baru = semua.find(v => v.id === data.terbaru) ?? semua[data.seri[0]?.part.length - 1] ?? semua[0];
-const terbaru = `    <a class="baru" href="${tonton(baru)}" ${luar}><img src="${sampul(baru)}" width="402" height="720" alt=""><span><small>${baru.label}</small><b class="i">${e(baru.nama)}</b>${baru.judul ? `<em>${e(baru.judul)}</em>` : ''}</span><i>${main(20, 22)}</i></a>`;
+const terbaru = `${film}    <a class="baru" href="${tonton(baru)}" ${luar}><img src="${sampul(baru)}" width="402" height="720" alt=""><span><small>${baru.label}</small><b class="i">${e(baru.nama)}</b>${baru.judul ? `<em>${e(baru.judul)}</em>` : ''}</span><i>${main(20, 22)}</i></a>`;
 
 const pilihan = data.seri.slice(0, 3).map((s, i) => {
   const ket = s.tamat ? `Tamat, ${s.part.length} part` : i ? 'Belum tamat' : 'Seri terbaru, belum tamat';
@@ -46,8 +64,8 @@ ${part.join('\n')}
 }).join('\n\n');
 
 let lepas = '';
-if (data.lepas.length === 1) {
-  const v = data.lepas[0];
+if (pendek.length === 1) {
+  const v = pendek[0];
   lepas = `<section class="band koper">
   <a href="${tonton(v)}" ${luar}>${gambar(v, true)}</a>
   <div>
@@ -55,11 +73,11 @@ if (data.lepas.length === 1) {
     <a class="pill i" href="${tonton(v)}" ${luar}>${main(16, 18)}Tonton</a>
   </div>
 </section>`;
-} else if (data.lepas.length) {
-  lepas = `<section class="band seri${data.lepas.length > 3 ? ' banyak' : ''}" id="video-lain" style="background:#b3202a">
+} else if (pendek.length) {
+  lepas = `<section class="band seri${pendek.length > 3 ? ' banyak' : ''}" id="video-lain" style="background:#b3202a">
   <div class="txt"><h2>Video lain</h2><p>Cerita yang berdiri sendiri, nggak perlu nonton dari Part 1.</p></div>
   <div class="eps">
-${data.lepas.map(v => `    <a class="ep${v.panjang ? ' lebar' : ''}" href="${tonton(v)}" ${luar}>${gambar(v, true)}<span>${e(v.judul)}</span>${views(v)}</a>`).join('\n')}
+${pendek.map(v => `    <a class="ep" href="${tonton(v)}" ${luar}>${gambar(v, true)}<span>${e(v.judul)}</span>${views(v)}</a>`).join('\n')}
   </div>
 </section>`;
 }
@@ -73,11 +91,11 @@ const og = situs === '/' ? '' : `<meta property="og:title" content="Nol Meter">
 <meta name="twitter:card" content="summary_large_image">`;
 
 let html = await readFile('template.html', 'utf8');
-for (const [tanda, isi] of Object.entries({ OG: og, TERBARU: terbaru, PILIHAN: pilihan, SERI: seri, LEPAS: lepas })) html = html.replace(`<!--${tanda}-->`, () => isi);
+for (const [tanda, isi] of Object.entries({ OG: og, TERBARU: terbaru, FILM: bioskop, PILIHAN: pilihan, SERI: seri, LEPAS: lepas })) html = html.replace(`<!--${tanda}-->`, () => isi);
 await rm('_site', { recursive: true, force: true });
 await mkdir('_site');
 await cp('favicon.svg', '_site/favicon.svg');
 if (adaOg) await cp('og.png', '_site/og.png');
 await writeFile('_site/index.html', html);
 await writeFile('_og.html', html.replace('</head>', '<style>body{overflow:hidden}.say,#ikut,.ping,body>:not(header){display:none!important}.hero{display:grid!important;grid-template-columns:1fr!important;height:630px;padding:0!important;place-items:center}.mark{width:820px!important}*{animation:none!important}</style></head>'));
-console.log(`Jadi: ${data.seri.length} seri, ${data.seri.reduce((n, s) => n + s.part.length, 0)} part, ${data.lepas.length} video lain.`);
+console.log(`Jadi: ${data.seri.length} seri, ${data.seri.reduce((n, s) => n + s.part.length, 0)} part, ${panjang.length} video panjang, ${pendek.length} video lain.`);

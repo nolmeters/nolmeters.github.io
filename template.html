@@ -54,7 +54,7 @@ img{display:block;max-width:100%}
 .go b{font-size:22px;line-height:1.1;font-weight:800;font-style:italic;letter-spacing:-.02em;flex:1}
 .go span{font-size:15px;font-weight:700}
 .yt{background:var(--red);color:#fff}.tt{background:var(--paper)}.ig{background:var(--yel)}
-  .duo{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}.duo .go{min-height:52px;padding:4px 16px}.duo b{font-size:19px}.duo span{font-size:14px}.ks{background:var(--blu)}.dk{background:#ff9ec4}.dk[href=""]{display:none}.duo b{white-space:nowrap}.duo:has(.dk:not([href=""])) span{display:none}
+  .duo{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}.duo .go{min-height:52px;padding:4px 16px}.duo b{font-size:19px}.duo span{font-size:14px}.ks{background:var(--blu)}.dk{background:#ff9838}.dk[href=""]{display:none}.duo b{white-space:nowrap;text-align:center}.duo:has(.dk:not([href=""])) span{display:none}
 .sos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.sos .go{flex-direction:column;gap:5px;padding:10px 4px 9px}.sos svg{width:40px;height:40px}.sos b{font-size:17px}
 .next{font-size:15px;padding-top:8px}
 .next b{color:var(--yel);display:block}
@@ -102,10 +102,11 @@ img{display:block;max-width:100%}
       <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#08060c"/><path d="M11 17h5l2.500-4h7l2.500 4h5v14H11Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="22" cy="23.500" r="5.200" fill="none" stroke="#08060c" stroke-width="3"/></svg>
       <b>Instagram</b></a>
   </div>
-    <!-- Tombol Dukung baru muncul kalau href-nya diisi link Saweria -->
+    <!-- Dua-duanya turun ke bagiannya di bawah. Link Saweria ada di bagian Dukung -->
+
     <div class="duo">
       <a class="go ks" href="#kerja-sama"><b>Kerja sama</b></a>
-      <a class="go dk" href="https://saweria.co/nolmeters" target="_blank" rel="noopener"><b>Dukung</b><span>Saweria</span></a>
+      <a class="go dk" href="#dukung"><b>Dukung</b></a>
     </div>
     <p class="next">Part baru tiap hari jam 20.00 WIB. <b id="cd"></b></p>
   </div>
@@ -185,9 +186,9 @@ img{display:block;max-width:100%}
 
 <style>
 /* Adegan asli dari videonya, ditempeli tulisan. Semua ukuran di dalamnya ikut lebar adegan (cqw) */
-.pentas{display:grid;gap:18px;color:var(--ink)}
+.pentas{--teks:var(--paper);--isi:var(--w);--cta:var(--yel);--r:150px;--x:50%;--y:52%;background:var(--w);background:radial-gradient(circle at var(--x) var(--y),color-mix(in srgb,var(--w) 90%,#fff) 0 var(--r),color-mix(in srgb,var(--w) 94%,#fff) calc(var(--r) + 1px) calc(var(--r)*1.8),color-mix(in srgb,var(--w) 97.5%,#fff) calc(var(--r)*1.8 + 1px) calc(var(--r)*2.7),var(--w) calc(var(--r)*2.7 + 1px));display:grid;gap:18px;color:var(--teks)}
 .pentas .txt{justify-items:stretch}
-.pentas .pill{background:var(--ink);color:var(--paper);justify-self:start;padding-inline:22px;min-height:54px;border-radius:27px;font-size:18px}
+.pentas .pill{background:var(--cta);color:var(--ink);box-shadow:0 0 0 4px var(--ink),0 6px 0 4px var(--ink);justify-self:start;padding-inline:22px;min-height:54px;border-radius:27px;font-size:18px}
 .pentas [role=status]{font-weight:700;min-height:1.5em}
 .adegan{container-type:inline-size;position:relative;overflow:hidden;width:100%;max-width:440px;aspect-ratio:10/11;border-radius:26px;background:#1a1530;color:#fff;box-shadow:0 0 0 5px var(--ink),0 10px 0 4px var(--ink);font-weight:800;font-style:italic;line-height:1.08;text-align:center}
 .adegan img{position:absolute;max-width:none;height:auto}
@@ -196,15 +197,15 @@ img{display:block;max-width:100%}
 .tutur small{display:block;font-size:3.9cqw;font-style:normal;color:#ffa657;margin-bottom:1cqw}
 .tutur em{color:var(--yel)}
 .tombol{display:flex;flex-wrap:wrap;gap:8px}
-.tombol button{font:inherit;font-weight:700;min-height:48px;padding:0 18px;border-radius:24px;border:3px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
-.tombol [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.tombol button{font:inherit;font-weight:700;min-height:48px;padding:0 18px;border-radius:24px;border:3px solid var(--teks);background:none;color:var(--teks);cursor:pointer}
+.tombol [aria-pressed=true]{background:var(--teks);color:var(--isi)}
 .tombol button:focus-visible,.brand input:focus-visible{outline:4px solid var(--paper);outline-offset:3px}
-.brand{background:var(--blu)}
+.brand{--w:#0b4a52}
 .brand label{font-weight:700;display:grid;gap:6px}
 .brand input{font:inherit;font-size:20px;font-weight:700;width:100%;min-height:58px;padding:0 18px;border:4px solid var(--ink);border-radius:18px;background:var(--paper);color:var(--ink)}
 .brand input::placeholder{color:#08060c99;font-weight:500}
 .brand img{width:159.1cqw;left:-31cqw;top:-38.5cqw}
-.poster{left:46cqw;top:7.500cqw;width:28.2cqw;height:49cqw;background:#b9a418;color:#a81f1c;clip-path:polygon(0 0,100% 0,90.500% 100%,0 99%);display:grid;place-content:center;gap:2.200cqw;padding:0 2.600cqw 0 .6cqw;overflow-wrap:anywhere}
+.poster{left:46cqw;top:7.500cqw;width:28.2cqw;height:49cqw;background:#ffdf3f;color:#c4161c;clip-path:polygon(0 0,100% 0,90.500% 100%,0 99%);display:grid;place-content:center;gap:2.200cqw;padding:0 2.600cqw 0 .6cqw;overflow-wrap:anywhere}
 .poster small{font-size:3.700cqw;color:#26286b}
 .kolom,.sampul{display:none}
 [data-m=vote] .kolom{display:grid}[data-m=seri] .sampul{display:block}.adegan:not([data-m=adegan]) .tutur.ngomong{display:none}
@@ -213,13 +214,13 @@ img{display:block;max-width:100%}
 .sampul{inset:0;background:linear-gradient(#08060ce0,#08060c99 48%,#08060c33 62%,#08060cb3);padding-top:15cqw}
 .sampul>*{display:block;transform:rotate(-3deg)}.sampul i{width:max-content;margin:0 auto 3cqw;background:var(--red);border-radius:9cqw;padding:1cqw 4cqw;font-size:5cqw}
 .sampul b{padding-inline:4cqw;text-shadow:0 1cqw 0 #08060c}.sampul b+b{color:var(--yel);font-size:12.500cqw}
-.parkir{background:#ff9ec4}
+.parkir{--w:#1c2150;--cta:#ff9838}
 .parkir img{width:100cqw;left:0;top:-44cqw}.parkir img+img{top:-37cqw;visibility:hidden}.parkir img+img+img{width:120.54cqw;left:-13.95cqw;top:-19.7cqw}
 .karcis{visibility:hidden}[data-s=senang] img:nth-child(2),[data-s=karcis] img:nth-child(3),[data-s=karcis] .karcis{visibility:visible}[data-s=karcis] .tutur{bottom:auto;top:6cqw}
 .karcis{left:29.2cqw;top:63.500cqw;width:27.5cqw;height:40.500cqw;transform-origin:0 0;transform:rotate(-5.2deg) skewX(4deg);background:linear-gradient(#cdb184,#e6cb8d);color:#c2402a;font-style:normal;display:grid;place-content:center;gap:1.600cqw;font-size:3.500cqw}
 .karcis b{font-size:var(--h)}
-@media(min-width:900px){.pentas{grid-template-columns:minmax(0,1fr) auto;gap:clamp(48px,7vw,120px);align-items:center;padding-inline:max(40px,calc((100% - 1120px)/2))}.parkir{grid-template-columns:auto minmax(0,1fr)}.adegan{max-width:none;width:calc(min(74vh,640px)*.8);aspect-ratio:4/5;border-radius:32px;box-shadow:0 0 0 6px var(--ink),14px 16px 0 4px var(--ink);rotate:2deg}.parkir .adegan{rotate:-2deg}.pentas .txt{gap:18px;grid-row:1}.brand .txt{grid-column:1}.pentas .txt h2{font-size:clamp(44px,4.6vw,68px)}.pentas .pill{font-size:20px;min-height:60px;border-radius:30px;padding-inline:28px}.brand input{font-size:24px;min-height:66px}}
-@media(max-width:899px){.pentas .txt{display:contents}.pentas .adegan{order:1}.pentas .txt>:nth-child(n+3){order:2}}
+@media(min-width:900px){.pentas{--r:min(21vw,42vh);--x:72%;--y:50%;grid-template-columns:minmax(0,1fr) auto;gap:clamp(48px,7vw,120px);align-items:center;padding-inline:max(40px,calc((100% - 1120px)/2))}.parkir{grid-template-columns:auto minmax(0,1fr)}.adegan{max-width:none;width:calc(min(74vh,640px)*.8);aspect-ratio:4/5;border-radius:32px;box-shadow:0 0 0 6px var(--ink),14px 16px 0 4px var(--ink);rotate:2deg}.parkir .adegan{rotate:-2deg}.pentas .txt{gap:18px;grid-row:1}.brand .txt{grid-column:1}.pentas .txt h2{font-size:clamp(44px,4.6vw,68px)}.pentas .pill{font-size:20px;min-height:60px;border-radius:30px;padding-inline:28px}.brand input{font-size:24px;min-height:66px}}
+@media(max-width:899px){.pentas .txt{display:contents}.pentas .adegan{order:1;margin-bottom:14px}.pentas .txt>:nth-child(n+3){order:2}}
 </style>
 <section class="band pentas brand" id="kerja-sama">
   <div class="txt">
@@ -245,7 +246,7 @@ img{display:block;max-width:100%}
     <p>Dukungan kalian kepake buat bikin part berikutnya. Seikhlasnya, mulai dari seribu.</p>
     <div class="tombol" role="group" aria-label="Coba pilih nominal"><button type="button" data-rp="5" aria-pressed="false">Rp5 ribu</button><button type="button" data-rp="10" aria-pressed="false">Rp10 ribu</button><button type="button" data-rp="25" aria-pressed="false">Rp25 ribu</button><button type="button" data-rp="100" aria-pressed="false">Rp100 ribu</button></div>
     <a class="pill i" href="https://saweria.co/nolmeters" target="_blank" rel="noopener">Dukung di Saweria</a>
-    <p>Nominalnya tinggal dipilih lagi di sana.</p>
+    <p>Nominalnya dipilih lagi di sana. Khusus yang udah 17 tahun ke atas, ya.</p>
   </div>
   <div class="adegan" id="kang">
     <img src="https://i.ytimg.com/vi/L6oR2hoIG0k/oar3.jpg" loading="lazy" alt="Tukang Parkir dari Titip Sampe Pagi, senyum sambil menunggu"><img src="https://i.ytimg.com/vi/IosGPLpGePs/oar1.jpg" loading="lazy" alt=""><img src="https://i.ytimg.com/vi/L6oR2hoIG0k/oar2.jpg" loading="lazy" alt="">

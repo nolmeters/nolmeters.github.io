@@ -1,7 +1,26 @@
 {
   "channel": "@nolmeters",
-  "terbaru": "enzBvVcuZ6g",
+  "terbaru": "N-gpE-gtRUc",
   "seri": [
+    {
+      "nama": "Yang Masuk Berdua",
+      "warna": "#0f3a34",
+      "teks": "Jam 2 malem, toilet terminal. Gue masuk sendirian, tapi penjaganya nagih buat berdua.",
+      "tamat": false,
+      "part": [
+        {
+          "no": 1,
+          "id": "N-gpE-gtRUc",
+          "judul": "Toiletnya 2 Ribu, Kok Gue Ditagih 4 Ribu?"
+        }
+      ],
+      "vote": {
+        "A": "Bayar empat ribu",
+        "B": "Ngotot dua ribu",
+        "C": "Buka lagi pintunya",
+        "D": "Ajak berantem"
+      }
+    },
     {
       "nama": "Remedial",
       "warna": "#4a1030",
@@ -16,19 +35,19 @@
             "huruf": "A",
             "teks": "kasih pulpennya"
           },
-          "tonton": "135 ribu"
+          "tonton": "136 ribu"
         },
         {
           "no": 2,
           "id": "8sOLzkjcaZk",
           "judul": "Tiap Malam Gue Remedial, Tapi Paginya Gue Lupa",
-          "tonton": "73 ribu"
+          "tonton": "74 ribu"
         },
         {
           "no": 3,
           "id": "enzBvVcuZ6g",
           "judul": "Ternyata Pengawas Remedial Gue Itu...",
-          "tonton": "12 ribu"
+          "tonton": "13 ribu"
         }
       ]
     },

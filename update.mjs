@@ -63,6 +63,15 @@ export const opsi = ket => {
   return o.A && o.B && o.C ? { A: o.A, B: o.B, C: o.C, ...(o.D && { D: o.D }) } : null;
 };
 export const menang = teks => huruf(teks).match(/\b(?:kalian\s+(?:yang\s+|paling banyak\s+)?(?:milih|pilih|memilih)|menang(?:nya)?|hasil vote(?:\s+part\s*\d+)?)\s*:?\s+([A-D])\b(?!\s*(?:,|\/|atau)[\s,]*(?:atau\s+)?[A-D]\b)/i)?.[1].toUpperCase();
+// Kalau hurufnya nggak disebut ("Kalian milih jujur"), cocokkan katanya dengan pilihan part sebelumnya. Kalimat tanya dan yang meragukan dilewati.
+const kata = t => t.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu)?.map(k => k.replace(/(?<=...)nya$/, '')) ?? [];
+export const menangKata = (teks, o) => {
+  const m = o && teks.match(/\bkalian\s+(?:yang\s+|paling banyak\s+)?(?:milih|pilih|memilih)\b([^.!?\n]*)([.!?\n]|$)/i);
+  if (!m || m[2] === '?' || /\batau\b/i.test(m[1])) return;
+  const isi = Object.entries(o).map(([h, t]) => [h, kata(t)]), ucap = new Set(kata(m[1]));
+  const kena = isi.filter(([h, k]) => k.some(x => ucap.has(x) && !isi.some(([g, l]) => g !== h && l.includes(x))));
+  return kena.length === 1 ? kena[0][0] : undefined;
+};
 const kecil = t => t[0].toLowerCase() + t.slice(1);
 const jam = d => [Math.floor(d / 3600), Math.floor(d / 60) % 60, d % 60].filter((n, i) => i || n).map((n, i) => (i ? String(n).padStart(2, '0') : n)).join(':');
 export const bulat = n => (n >= 1e6 ? `${String(Math.floor(n / 1e5) / 10).replace('.', ',')} juta` : n >= 1e4 ? `${Math.floor(n / 1e3)} ribu` : '');
@@ -75,8 +84,8 @@ export function segarkan(data, video) {
       const v = cari.get(p.id), lalu = s.part[i - 1];
       if (!v) return;
       if (bulat(v.tonton)) p.tonton = bulat(v.tonton);
-      const huruf = menang(`${v.judul}\n${v.ket}`), isi = lalu && opsi(cari.get(lalu.id)?.ket ?? '')?.[huruf];
-      if (lalu && !lalu.pilih && isi) lalu.pilih = { huruf, teks: kecil(isi) };
+      const o = lalu && opsi(cari.get(lalu.id)?.ket ?? ''), kabar = `${v.judul}\n${v.ket}`, huruf = menang(kabar) ?? menangKata(kabar, o);
+      if (lalu && !lalu.pilih && o?.[huruf]) lalu.pilih = { huruf, teks: kecil(o[huruf]) };
     });
     const vote = s.tamat ? null : opsi(cari.get(s.part.at(-1)?.id)?.ket ?? '');
     if (vote) s.vote = vote; else delete s.vote;

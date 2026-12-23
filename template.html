@@ -55,9 +55,11 @@ img{display:block;max-width:100%}
 .go b{font-size:22px;line-height:1.1;font-weight:800;font-style:italic;letter-spacing:-.02em;flex:1}
 .go span{font-size:15px;font-weight:700}
 .yt{background:var(--red);color:#fff}.tt{background:var(--paper)}.ig{background:var(--yel)}
+  .duo{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}.duo .go{min-height:52px;padding:4px 16px}.duo b{font-size:19px}.duo span{font-size:14px}.ks{background:var(--blu)}.dk{background:#ff9ec4}.dk[href=""]{display:none}.duo b{white-space:nowrap}.duo:has(.dk:not([href=""])) span{display:none}
 .next{font-size:15px;padding-top:8px}
 .next b{color:var(--yel);display:block}
 @media(min-width:900px){.hero{grid-template-columns:1.15fr .85fr;align-items:center;gap:56px;padding-block:36px}.mark{width:100%}.say>p{text-align:start;font-size:20px}.say .next{font-size:16px}.next b{display:inline}}
+  @media(min-width:900px) and (max-height:800px){.hero{padding-block:26px}}
 </style>
 <header class="band hero">
   <h1 class="mark" aria-label="Nol Meter">
@@ -98,6 +100,11 @@ img{display:block;max-width:100%}
     <a class="go ig" href="https://www.instagram.com/nolmeters/" target="_blank" rel="noopener">
       <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#08060c"/><path d="M11 17h5l2.500-4h7l2.500 4h5v14H11Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="22" cy="23.500" r="5.200" fill="none" stroke="#08060c" stroke-width="3"/></svg>
       <b>Instagram</b><span>@nolmeters</span></a>
+    <!-- Tombol Dukung baru muncul kalau href-nya diisi link Saweria -->
+    <div class="duo">
+      <a class="go ks" href="https://ig.me/m/nolmeters" target="_blank" rel="noopener"><b>Kerja sama</b><span>DM Instagram</span></a>
+      <a class="go dk" href="" target="_blank" rel="noopener"><b>Dukung</b><span>Saweria</span></a>
+    </div>
     <p class="next">Part baru tiap hari jam 20.00 WIB. <b id="cd"></b></p>
   </div>
 </header>
@@ -203,6 +210,7 @@ footer nav a:hover{border-color:var(--yel);color:var(--yel)}
     <a href="https://www.youtube.com/@nolmeters" target="_blank" rel="noopener">YouTube</a>
     <a href="https://www.tiktok.com/@oddlynormal.noli" target="_blank" rel="noopener">TikTok</a>
     <a href="https://www.instagram.com/nolmeters/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://ig.me/m/nolmeters" target="_blank" rel="noopener">Kerja sama</a>
   </nav>
 </footer>
 

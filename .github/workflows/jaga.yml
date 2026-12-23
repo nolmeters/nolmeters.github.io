@@ -1,0 +1,35 @@
+name: Pengingat cek video
+# Jadwal bawaan GitHub sering dilewati. Jadi workflow ini nunggu sebentar (jeda diatur di Settings > Environments,
+# nggak makai server selama nunggu), lalu memanggil Update website dan dirinya sendiri lagi.
+on:
+  workflow_dispatch:
+    inputs:
+      jeda:
+        description: Lama nunggu sebelum cek
+        type: choice
+        options: [jeda-10, jeda-60]
+        default: jeda-10
+  schedule:
+    - cron: '23 * * * *' # cadangan kalau rantainya putus
+permissions:
+  actions: write
+concurrency:
+  group: pengingat
+jobs:
+  panggil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: ${{ inputs.jeda || 'jeda-10' }}
+    steps:
+      - name: Panggil cek video dan pengingat berikutnya
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          panggil() { for _ in 1 2 3 4; do gh workflow run "$@" && return 0; sleep 20; done; return 1; }
+          # Tiap 10 menit jam 17.00-23.59 WIB, sejam sekali di luar itu
+          if [ "$(TZ=Asia/Jakarta date +%-H)" -ge 17 ]; then jeda=jeda-10; else jeda=jeda-60; fi
+          gagal=0
+          panggil jaga.yml -f jeda="$jeda" || gagal=1
+          panggil website.yml -f otomatis=true || gagal=1
+          exit "$gagal"

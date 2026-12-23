@@ -3,6 +3,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      otomatis:
+        description: Terbitkan hanya kalau ada yang berubah
+        type: boolean
+        default: false
   schedule: # jam UTC, WIB = UTC+7. GitHub kadang telat atau melewatkan jadwal, jadi dicek sering-sering
     - cron: '7,17,27,37,47,57 10-16 * * *' # tiap 10 menit, 17.00-23.59 WIB
     - cron: '37 0-9,17-23 * * *' # sejam sekali di luar itu
@@ -39,7 +44,7 @@ jobs:
           [ "$(curl -sL --max-time 20 https://nolmeters.github.io/versi.txt)" = "$(git rev-parse HEAD)" ] || echo "ubah=ya" >> "$GITHUB_OUTPUT"
       # Cek terjadwal berhenti di sini kalau yang tayang sudah paling baru
       - id: pages
-        if: github.event_name != 'schedule' || steps.simpan.outputs.ubah == 'ya'
+        if: (github.event_name != 'schedule' && !inputs.otomatis) || steps.simpan.outputs.ubah == 'ya'
         uses: actions/configure-pages@v6
       - name: Rakit halaman dan gambar pratinjau
         if: steps.pages.outcome == 'success'

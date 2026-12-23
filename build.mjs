@@ -21,7 +21,7 @@ const lama = v => (v.durasi ? `<span class="lama">${e(v.durasi)}</span>` : '');
 const layar = (v, malas) => `<span class="layar">${gambar(v, malas)}${lama(v)}</span>`;
 const label = v => `Video panjang${v.no ? `, Part&nbsp;${v.no}` : ''}`;
 const film = panjang[0] ? `    <a class="baru film1" href="${tonton(panjang[0])}" ${luar}>${layar(panjang[0])}<span><small>Video panjang</small><b class="i">${e(panjang[0].judul)}</b></span></a>\n` : '';
-const bioskop = !panjang[0] ? '' : `<section class="band film${panjang[1] ? ' ada' : ''}" id="video-panjang">
+const bioskop = !panjang[0] ? '' : `<section class="band film${panjang[1] ? ' ada' : ''}" id="video-panjang" style="--g:url(${sampul(panjang[0])})">
   <a class="utama" href="${tonton(panjang[0])}" ${luar}>${layar(panjang[0])}<i class="putar">${main(26, 29)}</i></a>
   <div class="txt">
     <b class="cap i">${label(panjang[0])}</b>
@@ -45,9 +45,9 @@ const tulis = n => (n >= 1e6 ? `${String(Math.floor(n / 1e5) / 10).replace('.', 
 const total = jumlah([...data.seri.flatMap(s => s.part), ...data.lepas]);
 const rame = data.seri.length > 1 ? data.seri.reduce((a, s) => (jumlah(s.part) > jumlah(a.part) ? s : a)) : null;
 
-// Bagian kuning: vote yang lagi jalan. Kalau nggak ada, jadi pilihan mau mulai nonton dari seri mana.
+// Vote yang lagi jalan, latarnya sampul part terakhir yang diburamkan. Kalau nggak ada, jadi pilihan mau mulai nonton dari seri mana.
 const jalan = data.seri.find(s => !s.tamat && s.vote && s.part.length), akhirnya = jalan?.part.at(-1);
-const vote = jalan ? `<section class="band vote" id="vote">
+const vote = jalan ? `<section class="band vote" id="vote" style="--g:url(${sampul(akhirnya)})">
   <a class="foto" href="${tonton(akhirnya)}" ${luar} tabindex="-1" aria-hidden="true">${gambar(akhirnya)}</a>
   <div>
     <h2>${e(jalan.nama)} Part&nbsp;${akhirnya.no + 1} mau dibawa ke mana?</h2>
@@ -57,7 +57,7 @@ ${Object.entries(jalan.vote).map(([h, t]) => `      <a href="${tonton(akhirnya)}
     </nav>
     <p id="salin" role="status"></p>
   </div>
-</section>` : `<section class="band vote" id="vote">
+</section>` : `<section class="band vote" id="vote"${baru ? ` style="--g:url(${sampul(baru)})"` : ''}>
   ${baru ? `<a class="foto" href="${tonton(baru)}" ${luar} tabindex="-1" aria-hidden="true">${gambar(baru)}</a>` : ''}
   <div>
     <h2>Mau mulai dari mana?</h2>

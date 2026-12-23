@@ -17,7 +17,6 @@ body{margin:0;background:var(--ink);color:var(--paper);font:500 17px/1.5 "Plus J
 /* Layar lebar: tiap bagian pas satu layar */
 @media(min-width:900px){.band{min-height:100vh;min-height:100svh;align-content:center;padding-block:clamp(36px,7vh,80px)}}
 h1,h2,p{margin:0}
-.ep:first-child+.soon{grid-column:auto;align-self:start;aspect-ratio:402/720;flex-flow:column;justify-content:center;text-align:center;padding:12px}.ep:first-child+.soon ul{flex-basis:auto}
 h2,.i{font-weight:800;font-style:italic;letter-spacing:-.02em}
 h2{font-size:clamp(34px,5vw,50px);line-height:1.05;text-wrap:balance}
 a{color:inherit;text-decoration:none}
@@ -56,6 +55,7 @@ img{display:block;max-width:100%}
 .go span{font-size:15px;font-weight:700}
 .yt{background:var(--red);color:#fff}.tt{background:var(--paper)}.ig{background:var(--yel)}
   .duo{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}.duo .go{min-height:52px;padding:4px 16px}.duo b{font-size:19px}.duo span{font-size:14px}.ks{background:var(--blu)}.dk{background:#ff9ec4}.dk[href=""]{display:none}.duo b{white-space:nowrap}.duo:has(.dk:not([href=""])) span{display:none}
+.sos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.sos .go{flex-direction:column;gap:5px;padding:10px 4px 9px}.sos svg{width:40px;height:40px}.sos b{font-size:17px}
 .next{font-size:15px;padding-top:8px}
 .next b{color:var(--yel);display:block}
 @media(min-width:900px){.hero{grid-template-columns:1.15fr .85fr;align-items:center;gap:56px;padding-block:36px}.mark{width:100%}.say>p{text-align:start;font-size:20px}.say .next{font-size:16px}.next b{display:inline}}
@@ -91,15 +91,17 @@ img{display:block;max-width:100%}
   <div class="say">
     <p>Horor animasi POV. Kalian yang pegang <span class="nb">HP-nya</span>, kalian yang tentuin jalan ceritanya.</p>
 <!--TERBARU-->
+    <div class="sos">
     <a class="go yt" href="https://www.youtube.com/@nolmeters?sub_confirmation=1" target="_blank" rel="noopener">
       <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#08060c"/><path d="M17 13.5v17L31 22Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
-      <b>YouTube</b><span>@nolmeters</span></a>
+      <b>YouTube</b></a>
     <a class="go tt" href="https://www.tiktok.com/@oddlynormal.noli" target="_blank" rel="noopener">
       <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#08060c"/><path d="M18 30V14l13-3v16" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/><ellipse cx="14.5" cy="30" rx="4.6" ry="3.8" fill="#fff"/><ellipse cx="27.5" cy="27" rx="4.6" ry="3.8" fill="#fff"/></svg>
-      <b>TikTok</b><span>@oddlynormal.noli</span></a>
+      <b>TikTok</b></a>
     <a class="go ig" href="https://www.instagram.com/nolmeters/" target="_blank" rel="noopener">
       <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#08060c"/><path d="M11 17h5l2.500-4h7l2.500 4h5v14H11Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="22" cy="23.500" r="5.200" fill="none" stroke="#08060c" stroke-width="3"/></svg>
-      <b>Instagram</b><span>@nolmeters</span></a>
+      <b>Instagram</b></a>
+  </div>
     <!-- Tombol Dukung baru muncul kalau href-nya diisi link Saweria -->
     <div class="duo">
       <a class="go ks" href="https://ig.me/m/nolmeters" target="_blank" rel="noopener"><b>Kerja sama</b><span>DM Instagram</span></a>
@@ -132,62 +134,77 @@ img{display:block;max-width:100%}
 <!--FILM-->
 
 <style>
-.vote{background:var(--yel);color:var(--ink);display:grid;gap:22px}
-.vote p{max-width:34em}
+/* Vote yang lagi jalan: ketuk pilihan, hurufnya kesalin, lalu videonya kebuka */
+.vote{background:var(--yel);color:var(--ink);display:grid;gap:20px}
+.vote>div,.vote .foto{display:grid;gap:16px}
+.vote p{max-width:32em}
 .abc{display:grid;gap:10px}
-.abc a{display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--paper);border-radius:20px;padding:12px 18px 12px 12px;transition:transform .12s}
-.abc a:hover{transform:translateX(5px)}
-.abc b{font-size:20px;line-height:1.15}
+.abc a{display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--paper);border-radius:22px;padding:10px 18px 10px 10px;transition:transform .12s}
+.abc a:hover{transform:translateX(6px)}
+.abc a[aria-current]{box-shadow:0 0 0 4px var(--yel),0 0 0 8px var(--ink)}
+.abc b{font-size:21px;line-height:1.15}
 .abc small{display:block;font-size:15px;font-weight:500;opacity:.8}
-.l{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:var(--ink);font-size:25px;line-height:1;padding-right:2px}
-.a{background:#ff6a52}.b{background:var(--yel)}.c{background:var(--blu)}
-@media(min-width:900px){.vote{gap:44px}.vote h2{font-size:64px}.vote p{font-size:20px}.vote>div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}.abc{grid-template-columns:repeat(3,1fr);gap:18px}.abc a{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:40px;min-height:clamp(220px,42vh,340px);padding:28px;border-radius:28px}.abc a:hover{transform:translateY(-6px)}.abc .l{width:104px;height:104px;font-size:56px;padding-right:5px}.abc b{font-size:30px}.abc small{font-size:17px;margin-top:6px}}
+.abc img{width:48px;height:64px;object-fit:cover;border-radius:12px}
+.l{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;color:var(--ink);font-size:26px;line-height:1;padding-right:2px}
+.a{background:#ff6a52}.b{background:var(--yel)}.c{background:var(--blu)}.d{background:#ff9ec4}
+.vote .foto{display:none}#salin{font-weight:700;min-height:1.5em}
+@media(min-width:900px){.vote{grid-template-columns:auto minmax(0,1fr);gap:clamp(48px,7vw,110px);align-items:center;padding-inline:max(40px,calc((100% - 1160px)/2))}.vote>div{gap:18px}.vote h2{font-size:clamp(40px,4.2vw,64px)}.vote p{font-size:20px}.vote .foto{display:block;transform:rotate(-4deg);transition:transform .15s}.vote .foto:hover{transform:rotate(-2deg)}.vote .foto img{width:auto;height:min(66vh,600px);aspect-ratio:402/720;object-fit:cover;border-radius:28px;box-shadow:0 0 0 6px var(--ink),14px 16px 0 4px var(--ink)}.abc{gap:12px}.abc a{gap:22px;padding:11px 28px 11px 11px;border-radius:44px}.abc b{font-size:clamp(24px,2.3vw,32px)}.vote .l{width:clamp(44px,7.4vh,72px);height:clamp(44px,7.4vh,72px);font-size:clamp(24px,4vh,36px);padding-right:3px}}
 </style>
-<section class="band vote">
-  <div style="display:grid;gap:12px">
-    <h2>Mau mulai dari mana?</h2>
-    <p>Tiap part berhenti di tiga pilihan. Tulis A, B, atau C di komentar, dan yang paling banyak jadi lanjutan ceritanya.</p>
-  </div>
-  <nav class="abc" aria-label="Pilih seri">
-<!--PILIHAN-->
-  </nav>
-</section>
+<!--VOTE-->
 
 <style>
-.seri{display:grid;gap:24px}
+/* Warna tiap seri ada di --w, lingkarannya sama dengan lingkaran di layar pertama */
+.seri,.koper{--r:150px;--x:50%;--y:66%;background:var(--w);background:radial-gradient(circle at var(--x) var(--y),color-mix(in srgb,var(--w) 90%,#fff) 0 var(--r),color-mix(in srgb,var(--w) 94%,#fff) calc(var(--r) + 1px) calc(var(--r)*1.8),color-mix(in srgb,var(--w) 97.5%,#fff) calc(var(--r)*1.8 + 1px) calc(var(--r)*2.7),var(--w) calc(var(--r)*2.7 + 1px))}
+.seri{display:grid;gap:22px}
 .txt{display:grid;gap:14px;align-content:start;justify-items:start}
-.txt h2{display:flex;align-items:center;gap:14px}
 .txt p{max-width:32em}
-.eps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.eps.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.ep{display:grid;gap:6px;align-content:start;font-weight:700;font-size:15px}
-.ep img{width:100%;height:auto;aspect-ratio:402/720;border-radius:14px;box-shadow:0 0 0 3px var(--ink);transition:transform .15s}
+.eps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:18px;margin-inline:-18px;padding:4px 18px 6px;scrollbar-width:none}
+.eps::-webkit-scrollbar{display:none}
+.ep{flex:0 0 min(43vw,200px);scroll-snap-align:start;display:grid;gap:8px;align-content:start;font-weight:700;font-size:16px;line-height:1.3}
+.ep img,.soon{width:100%;height:auto;aspect-ratio:402/720;object-fit:cover;border-radius:18px;box-shadow:0 0 0 3px var(--ink);transition:transform .15s}
 .ep:hover img{transform:translateY(-4px) rotate(-1deg)}
-.soon{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--ink);border-radius:16px;padding:14px 18px}
-.soon svg{flex:none;width:76px}
-.all{display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;background:var(--blu);color:var(--ink);border-radius:14px;aspect-ratio:402/720;padding:8px;font-size:17px;line-height:1.15}
-.ep.lebar{grid-column:1/-1}.ep.lebar img{aspect-ratio:16/9;object-fit:cover}
-.ep img{object-fit:cover}
-.ep small{font-size:14px;font-weight:500;opacity:.8;margin-top:-6px}
-.soon ul,.jejak ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.soon ul{flex-basis:100%;gap:6px}.soon li{display:flex;align-items:center;gap:10px;text-align:start;line-height:1.3}
-.soon .l,.jejak .l{width:28px;height:28px;font-size:15px;padding-right:1px}
-.jejak{background:#08060c80;border-radius:16px;padding:14px 18px;display:grid;gap:10px;align-content:start}
-.jejak b{font-size:19px;line-height:1.2}
-.jejak li{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:10px;line-height:1.3}
-.jejak small{font-size:15px;opacity:.75;min-width:3.2em}
+.ep small{font-size:15px;font-weight:500;opacity:.85;margin-top:-6px}
+/* Pilihan penonton jadi penunjuk arah ke part berikutnya */
+.pilih{display:flex;align-items:center;gap:9px;min-height:62px;background:var(--ink);padding:8px 20px 8px 9px;border-radius:14px 0 0 14px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);font-size:15px;line-height:1.2}
+.pilih small{display:block;margin:0;font-size:13px;opacity:.8}.pilih .l{width:32px;height:32px;font-size:17px;padding-right:1px}
+.soon{display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;background:var(--ink);padding:12px;font-size:16px}
+.soon svg{width:min(78%,120px)}.soon b{font-size:21px;line-height:1.15}.soon u{color:var(--yel);text-underline-offset:4px}
 .pill{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 16px;border-radius:24px;background:var(--yel);color:var(--ink);font-size:17px}
-@media(min-width:900px){.seri{grid-template-columns:.8fr 1.2fr;gap:20px 56px;align-items:start}.txt{grid-row:span 2}.eps,.eps.two{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:max(480px,calc((100vh - 270px)*1.675 + 36px))}.jejak{grid-column:2}.banyak .txt{grid-row:1}.banyak .jejak{grid-row:1}.banyak .eps{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(6,minmax(0,1fr));max-width:max(820px,calc((100vh - 330px)*3.35 + 90px))}.banyak .all{font-size:19px}.ep.lebar{grid-column:span 3}.ep{font-size:16px}.soon{grid-column:auto;flex-flow:column;justify-content:center;text-align:center;aspect-ratio:402/720;align-self:start;gap:14px}.soon ul{flex-basis:auto}.jejak ol{grid-template-columns:1fr 1fr;gap:8px 20px}.soon svg{width:110px}.all{font-size:22px}}
+@media(min-width:900px){.seri,.koper{--r:min(21vw,42vh);--x:72%;--y:50%;padding-inline:max(40px,calc((100% - clamp(1280px,76vw,1560px))/2))}.txt h2{font-size:clamp(50px,5.4vw,76px)}.txt p{font-size:19px}.seri{grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:24px clamp(40px,5vw,80px);align-items:center}.txt{gap:20px}.eps{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:20px;overflow:visible;margin:0;padding:0;width:100%;max-width:calc((100vh - 250px)*.5583*var(--n) + (var(--n) - 1)*20px);justify-self:end}.pilih{font-size:16px}.banyak{--x:50%;--y:62%;grid-template-columns:minmax(0,1fr)}.banyak .eps{justify-self:start;max-width:calc((100vh - 320px)*.5583*var(--n) + (var(--n) - 1)*20px);min-width:min(100%,900px)}}
+@media(min-width:1200px){.banyak .txt{grid-auto-flow:column;grid-template-columns:auto minmax(0,1fr);grid-auto-columns:max-content;align-items:center;gap:0 44px}}
 </style>
 <!--SERI-->
 
 <style>
-.koper{background:#b3202a;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;align-items:center}
-.koper img{width:100%;height:auto;aspect-ratio:402/720;object-fit:cover;border-radius:14px;box-shadow:0 0 0 3px var(--ink);transform:rotate(-2deg)}
-.koper div{display:grid;gap:14px;justify-items:start}
-@media(min-width:900px){.koper{grid-template-columns:260px 1fr;gap:64px;padding-block:56px}}
+.koper{--w:#b3202a;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;align-items:center}
+.koper img{width:100%;height:auto;aspect-ratio:402/720;object-fit:cover;border-radius:18px;box-shadow:0 0 0 3px var(--ink);transform:rotate(-3deg)}
+.koper .txt{align-content:center}
+@media(min-width:900px){.koper{--x:30%;grid-template-columns:auto minmax(0,1fr);gap:clamp(56px,8vw,130px);padding-inline:max(40px,calc((100% - 1000px)/2))}.koper img{width:auto;height:min(66vh,600px);border-radius:28px;box-shadow:0 0 0 6px var(--ink),14px 16px 0 4px var(--ink)}}
 </style>
 <!--LEPAS-->
+
+<style>
+.bareng{padding:0;display:grid}
+.bareng>div{display:grid;gap:16px;align-content:center;justify-items:start;color:var(--ink);padding:44px 18px}
+.bareng svg.gbr{width:min(46vw,240px);height:auto}
+.bareng p{max-width:27em}
+.bareng .pill{background:var(--ink);color:var(--paper);padding-inline:22px}
+@media(min-width:900px){.bareng{padding:0;grid-template-columns:1fr 1fr;align-content:stretch}.bareng>div{gap:22px;padding:48px clamp(40px,6vw,100px)}.bareng h2{font-size:clamp(42px,4.2vw,60px)}.bareng p{font-size:20px}.bareng .pill{font-size:20px;min-height:58px;border-radius:29px;padding-inline:28px}}
+</style>
+<section class="band bareng" id="kerja-sama">
+  <div style="background:var(--blu)">
+    <svg class="gbr" viewBox="0 0 240 170" aria-hidden="true"><g stroke="#08060c" stroke-width="7" stroke-linejoin="round"><path d="M34 62 8 34l62-12 30 26Z" fill="#e0a45c"/><path d="M206 62l26-28-62-12-30 26Z" fill="#e0a45c"/><path d="M34 62h172v100H34Z" fill="#c98a45"/><path d="M34 62h172v46H34Z" fill="#08060c"/></g><g class="lid"><path d="M78 76l28 8a15 15 0 0 1-28 0ZM162 76l-28 8a15 15 0 0 0 28 0Z" fill="#ffd43d" stroke="#ffd43d" stroke-width="3" stroke-linejoin="round"/><g class="pup" fill="#08060c"><ellipse cx="92" cy="86" rx="3.400" ry="7"/><ellipse cx="148" cy="86" rx="3.400" ry="7"/></g></g></svg>
+    <h2>Punya produk? Masukin ke ceritanya</h2>
+    <p>Bisa dipegang tokohnya, atau jadi salah satu pilihan vote.<!--TOTAL--></p>
+    <a class="pill i" href="https://ig.me/m/nolmeters" target="_blank" rel="noopener">DM di Instagram</a>
+  </div>
+  <div style="background:#ff9ec4">
+    <svg class="gbr" viewBox="0 0 240 170" aria-hidden="true"><path d="M212 62h16v46h-16Z" fill="#08060c" stroke="#08060c" stroke-width="7" stroke-linejoin="round"/><rect x="14" y="30" width="196" height="110" rx="22" fill="#08060c"/><rect x="28" y="44" width="168" height="82" rx="11" fill="#fbf6ec"/><rect x="38" y="54" width="22" height="62" rx="5" fill="#f0443a"/></svg>
+    <h2>Mau part berikutnya jalan terus?</h2>
+    <p>Dukungan kalian kepake buat bikin part berikutnya. Seikhlasnya, mulai dari seribu.</p>
+    <a class="pill i" href="https://saweria.co/nolmeters" target="_blank" rel="noopener">Dukung di Saweria</a>
+  </div>
+</section>
 
 <style>
 footer{background:var(--ink);text-align:center;display:grid;gap:26px;justify-items:center;align-content:center;min-height:100vh;min-height:100svh}
@@ -211,6 +228,7 @@ footer nav a:hover{border-color:var(--yel);color:var(--yel)}
     <a href="https://www.tiktok.com/@oddlynormal.noli" target="_blank" rel="noopener">TikTok</a>
     <a href="https://www.instagram.com/nolmeters/" target="_blank" rel="noopener">Instagram</a>
     <a href="https://ig.me/m/nolmeters" target="_blank" rel="noopener">Kerja sama</a>
+    <a href="https://saweria.co/nolmeters" target="_blank" rel="noopener">Dukung</a>
   </nav>
 </footer>
 
@@ -227,6 +245,13 @@ footer nav a:hover{border-color:var(--yel);color:var(--yel)}
     cd.textContent=m>=1200&&m<1260?'Cek channelnya sekarang.':(h?h+' jam ':'')+(n?n+' menit ':'')+'lagi.';
   };
   tick();setInterval(tick,15000);
+  // Vote: salin hurufnya, videonya kebuka lewat link biasa
+document.querySelectorAll('[data-vote]').forEach(a=>a.addEventListener('click',()=>{
+const h=a.dataset.vote,bilang=t=>{$('#salin').textContent=t};
+document.querySelectorAll('[data-vote]').forEach(x=>x===a?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));
+bilang('Tulis '+h+' di komentar videonya, ya.');
+navigator.clipboard?.writeText(h).then(()=>bilang('Huruf '+h+' udah kesalin. Tempel di komentar videonya, ya.'),()=>{});
+}));
   // Mata mengikuti jari atau kursor
   const look=e=>{
     root.style.setProperty('--px',((e.clientX/innerWidth-.5)*16).toFixed(1)+'px');

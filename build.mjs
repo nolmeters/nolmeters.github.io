@@ -12,7 +12,6 @@ const gambar = (v, malas) => `<img src="${sampul(v)}" width="${v.panjang ? 1280 
 const main = (w, h) => `<svg width="${w}" height="${h}" viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1v16l14-8Z" fill="#08060c"/></svg>`;
 const mata = '<svg viewBox="-42 -16 84 34" aria-hidden="true"><g class="lid"><path d="M-37-11-4-2A17 17 0 0 1-37-2ZM37-11 4-2A17 17 0 0 0 37-2Z" fill="#ffd43d"/><g class="pup" fill="#08060c"><ellipse cx="-20" cy="1" rx="4.2" ry="10.5"/><ellipse cx="20" cy="1" rx="4.2" ry="10.5"/></g></g></svg>';
 const daftar = s => `https://www.youtube.com/playlist?list=${encodeURIComponent(s.playlist)}`;
-const huruf = i => (i < 3 ? 'ABC'[i] : '');
 const views = v => (v.tonton ? `<small>${e(v.tonton)} views</small>` : '');
 const bulatan = h => `<span class="l ${h.toLowerCase()} i">${h}</span>`;
 
@@ -39,27 +38,49 @@ const semua = [...data.seri.flatMap(s => s.part.map(p => ({ ...p, nama: `${s.nam
 const baru = semua.find(v => v.id === data.terbaru) ?? semua[data.seri[0]?.part.length - 1] ?? semua[0];
 const terbaru = `${film}    <a class="baru" href="${tonton(baru)}" ${luar}><img src="${sampul(baru)}" width="402" height="720" alt=""><span><small>${baru.label}</small><b class="i">${e(baru.nama)}</b>${baru.judul ? `<em>${e(baru.judul)}</em>` : ''}</span><i>${main(20, 22)}</i></a>`;
 
-const pilihan = data.seri.slice(0, 3).map((s, i) => {
-  const ket = s.tamat ? `Tamat, ${s.part.length} part` : i ? 'Belum tamat' : 'Seri terbaru, belum tamat';
-  return `    <a href="#${slug(s.nama)}"><span class="l ${'abc'[i]} i">${huruf(i)}</span><span><b class="i">${e(s.nama)}</b><small>${ket}</small></span></a>`;
-}).join('\n');
+// "1,3 juta" atau "93 ribu" jadi angka, buat menjumlahkan penonton
+const angka = t => { const m = /([\d,]+) (juta|ribu)/.exec(t ?? ''); return m ? parseFloat(m[1].replace(',', '.')) * (m[2] === 'juta' ? 1e6 : 1e3) : 0; };
+const jumlah = d => d.reduce((n, v) => n + angka(v.tonton), 0);
+const tulis = n => (n >= 1e6 ? `${String(Math.floor(n / 1e5) / 10).replace('.', ',')} juta` : `${Math.floor(n / 1e3)} ribu`);
+const total = jumlah([...data.seri.flatMap(s => s.part), ...data.lepas]);
+const rame = data.seri.length > 1 ? data.seri.reduce((a, s) => (jumlah(s.part) > jumlah(a.part) ? s : a)) : null;
+
+// Bagian kuning: vote yang lagi jalan. Kalau nggak ada, jadi pilihan mau mulai nonton dari seri mana.
+const jalan = data.seri.find(s => !s.tamat && s.vote && s.part.length), akhirnya = jalan?.part.at(-1);
+const vote = jalan ? `<section class="band vote" id="vote">
+  <a class="foto" href="${tonton(akhirnya)}" ${luar} tabindex="-1" aria-hidden="true">${gambar(akhirnya)}</a>
+  <div>
+    <h2>${e(jalan.nama)} Part&nbsp;${akhirnya.no + 1} mau dibawa ke mana?</h2>
+    <p>Tonton Part ${akhirnya.no} dulu, terus ketuk pilihan kalian. Hurufnya langsung kesalin, tinggal tempel di komentar.</p>
+    <nav class="abc" aria-label="Pilihan vote">
+${Object.entries(jalan.vote).map(([h, t]) => `      <a href="${tonton(akhirnya)}" ${luar} data-vote="${h}">${bulatan(h)}<b class="i">${e(t)}</b></a>`).join('\n')}
+    </nav>
+    <p id="salin" role="status"></p>
+  </div>
+</section>` : `<section class="band vote" id="vote">
+  ${baru ? `<a class="foto" href="${tonton(baru)}" ${luar} tabindex="-1" aria-hidden="true">${gambar(baru)}</a>` : ''}
+  <div>
+    <h2>Mau mulai dari mana?</h2>
+    <p>Tiap part berhenti di beberapa pilihan. Yang paling banyak ditulis di komentar jadi lanjutan ceritanya.</p>
+    <nav class="abc" aria-label="Pilih seri">
+${data.seri.slice(0, 3).map(s => `      <a href="#${slug(s.nama)}">${s.part[0] ? `<img src="${sampul(s.part[0])}" alt="">` : ''}<span><b class="i">${e(s.nama)}</b><small>${s.tamat ? `Tamat, ${s.part.length} part` : 'Belum tamat'}</small></span></a>`).join('\n')}
+    </nav>
+  </div>
+</section>`;
 
 const seri = data.seri.map((s, i) => {
-  const akhir = s.part.at(-1)?.no ?? 0, kotak = s.playlist && s.part.length % 3 !== 0;
-  const part = s.part.map(p => `    <a class="ep" href="${tonton(p)}" ${luar}>${gambar(p, i > 0)}<span>Part ${p.no}${s.tamat && p.no === akhir ? ', tamat' : ''}</span>${views(p)}</a>`);
-  if (!s.tamat) part.push(`    <div class="soon">${mata}<span><b class="i">Part ${akhir + 1} nyusul</b><br>${s.vote ? `Yang divote di Part ${akhir}:` : 'Pilihan kalian yang nentuin.'}</span>${s.vote ? `<ul>${'ABC'.split('').map(h => `<li>${bulatan(h)}${e(s.vote[h])}</li>`).join('')}</ul>` : ''}</div>`);
-  else if (kotak) part.push(`    <a class="ep" href="${daftar(s)}" ${luar}><span class="all i">${main(34, 38)}Putar semua part</span></a>`);
+  const akhir = s.part.at(-1)?.no ?? 0;
   // Hasil vote baru ditampilkan setelah part lanjutannya tayang, biar nggak bocor duluan.
-  const jejak = s.part.filter(p => p.pilih && p.no < akhir);
-  const vote = jejak.length ? `\n  <div class="jejak"><b class="i">Pilihan kalian</b><ol>${jejak.map(p => `<li><small>Part ${p.no}</small>${bulatan(p.pilih.huruf)}<span>${e(p.pilih.teks)}</span></li>`).join('')}</ol></div>` : '';
-  return `<section class="band seri${part.length > 3 ? ' banyak' : ''}" id="${slug(s.nama)}" style="background:${e(s.warna)}">
+  const part = s.part.map(p => `    <a class="ep" href="${tonton(p)}" ${luar}>${gambar(p, i > 0)}<span>Part ${p.no}${s.tamat && p.no === akhir ? ', tamat' : ''}</span>${views(p)}${p.pilih && p.no < akhir ? `<span class="pilih">${bulatan(p.pilih.huruf)}<span><small>Pilihan kalian</small>${e(p.pilih.teks)}</span></span>` : ''}</a>`);
+  if (!s.tamat) part.push(s === jalan ? `    <a class="ep" href="#vote"><span class="soon">${mata}<b class="i">Part ${akhir + 1} nyusul</b><u>Ikut vote</u></span></a>` : `    <div class="ep"><span class="soon">${mata}<b class="i">Part ${akhir + 1} nyusul</b></span></div>`);
+  return `<section class="band seri${part.length > 3 ? ' banyak' : ''}" id="${slug(s.nama)}" style="--w:${e(s.warna)}">
   <div class="txt">
-    <h2>${huruf(i) && `<span class="l ${'abc'[i]}">${huruf(i)}</span>`}${e(s.nama)}</h2>
-    <p>${e(s.teks)}</p>${s.playlist && (!kotak || !s.tamat) ? `\n    <a class="pill i" href="${daftar(s)}" ${luar}>${main(16, 18)}Putar semua part</a>` : ''}
+    <h2>${e(s.nama)}</h2>
+    <p>${e(s.teks)}</p>${s === rame ? `\n    <b class="cap i">Paling rame, ${tulis(jumlah(s.part))} views</b>` : ''}${s.playlist ? `\n    <a class="pill i" href="${daftar(s)}" ${luar}>${main(16, 18)}Putar semua part</a>` : ''}
   </div>
-  <div class="eps${s.part.length < 3 && !s.tamat ? ' two' : ''}">
+  <div class="eps" style="--n:${Math.min(Math.max(part.length, 2), 6)}">
 ${part.join('\n')}
-  </div>${vote}
+  </div>
 </section>`;
 }).join('\n\n');
 
@@ -68,15 +89,15 @@ if (pendek.length === 1) {
   const v = pendek[0];
   lepas = `<section class="band koper">
   <a href="${tonton(v)}" ${luar}>${gambar(v, true)}</a>
-  <div>
+  <div class="txt">
     <h2>${e(v.judul)}</h2>${v.teks ? `\n    <p>${e(v.teks)}</p>` : ''}
     <a class="pill i" href="${tonton(v)}" ${luar}>${main(16, 18)}Tonton</a>
   </div>
 </section>`;
 } else if (pendek.length) {
-  lepas = `<section class="band seri${pendek.length > 3 ? ' banyak' : ''}" id="video-lain" style="background:#b3202a">
+  lepas = `<section class="band seri${pendek.length > 3 ? ' banyak' : ''}" id="video-lain" style="--w:#b3202a">
   <div class="txt"><h2>Video lain</h2><p>Cerita yang berdiri sendiri, nggak perlu nonton dari Part 1.</p></div>
-  <div class="eps">
+  <div class="eps" style="--n:${Math.min(pendek.length, 6)}">
 ${pendek.map(v => `    <a class="ep" href="${tonton(v)}" ${luar}>${gambar(v, true)}<span>${e(v.judul)}</span>${views(v)}</a>`).join('\n')}
   </div>
 </section>`;
@@ -91,7 +112,7 @@ const og = situs === '/' ? '' : `<meta property="og:title" content="Nol Meter">
 <meta name="twitter:card" content="summary_large_image">`;
 
 let html = await readFile('template.html', 'utf8');
-for (const [tanda, isi] of Object.entries({ OG: og, TERBARU: terbaru, FILM: bioskop, PILIHAN: pilihan, SERI: seri, LEPAS: lepas })) html = html.replace(`<!--${tanda}-->`, () => isi);
+for (const [tanda, isi] of Object.entries({ OG: og, TERBARU: terbaru, FILM: bioskop, VOTE: vote, SERI: seri, LEPAS: lepas, TOTAL: total >= 1e6 ? ` Video Nol Meter udah ditonton lebih dari ${tulis(total)} kali di YouTube.` : '' })) html = html.replace(`<!--${tanda}-->`, () => isi);
 await rm('_site', { recursive: true, force: true });
 await mkdir('_site');
 await cp('favicon.svg', '_site/favicon.svg');

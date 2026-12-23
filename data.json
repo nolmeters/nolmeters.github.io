@@ -11,7 +11,8 @@
         {
           "no": 1,
           "id": "N-gpE-gtRUc",
-          "judul": "Toiletnya 2 Ribu, Kok Gue Ditagih 4 Ribu?"
+          "judul": "Toiletnya 2 Ribu, Kok Gue Ditagih 4 Ribu?",
+          "tonton": "12 ribu"
         }
       ],
       "vote": {
@@ -35,19 +36,19 @@
             "huruf": "A",
             "teks": "kasih pulpennya"
           },
-          "tonton": "140 ribu"
+          "tonton": "142 ribu"
         },
         {
           "no": 2,
           "id": "8sOLzkjcaZk",
           "judul": "Tiap Malam Gue Remedial, Tapi Paginya Gue Lupa",
-          "tonton": "77 ribu"
+          "tonton": "78 ribu"
         },
         {
           "no": 3,
           "id": "enzBvVcuZ6g",
           "judul": "Ternyata Pengawas Remedial Gue Itu...",
-          "tonton": "16 ribu"
+          "tonton": "17 ribu"
         }
       ]
     },
@@ -171,7 +172,7 @@
           "no": 5,
           "id": "q1yThumzKC4",
           "judul": "Dan ending ini kalian yang nentuin.",
-          "tonton": "78 ribu"
+          "tonton": "79 ribu"
         }
       ]
     }

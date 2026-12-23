@@ -1,6 +1,6 @@
 {
   "channel": "@nolmeters",
-  "terbaru": "MCt3YsgM-_E",
+  "terbaru": "8sOLzkjcaZk",
   "seri": [
     {
       "nama": "Remedial",
@@ -16,13 +16,18 @@
             "huruf": "A",
             "teks": "kasih pulpennya"
           },
-          "tonton": "42 ribu"
+          "tonton": "45 ribu"
+        },
+        {
+          "no": 2,
+          "id": "8sOLzkjcaZk",
+          "judul": "Tiap Malam Gue Remedial, Tapi Paginya Gue Lupa"
         }
       ],
       "vote": {
-        "A": "Kasih pulpennya",
-        "B": "Pura-pura nggak denger",
-        "C": "Nengok ke belakang"
+        "A": "Jawab jujur",
+        "B": "Bilang nggak tau",
+        "C": "Lari ke gudang"
       }
     },
     {
@@ -55,7 +60,7 @@
           "no": 3,
           "id": "wAvl7T4s2Jc",
           "judul": "Ternyata Gue Udah Meninggal dari 2003",
-          "tonton": "40 ribu"
+          "tonton": "41 ribu"
         }
       ]
     },

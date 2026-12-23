@@ -1,6 +1,6 @@
 {
   "channel": "@nolmeters",
-  "terbaru": "8sOLzkjcaZk",
+  "terbaru": "BDoVQhkXb9I",
   "seri": [
     {
       "nama": "Remedial",
@@ -16,13 +16,13 @@
             "huruf": "A",
             "teks": "kasih pulpennya"
           },
-          "tonton": "65 ribu"
+          "tonton": "74 ribu"
         },
         {
           "no": 2,
           "id": "8sOLzkjcaZk",
           "judul": "Tiap Malam Gue Remedial, Tapi Paginya Gue Lupa",
-          "tonton": "37 ribu"
+          "tonton": "41 ribu"
         }
       ],
       "vote": {
@@ -61,7 +61,7 @@
           "no": 3,
           "id": "wAvl7T4s2Jc",
           "judul": "Ternyata Gue Udah Meninggal dari 2003",
-          "tonton": "47 ribu"
+          "tonton": "48 ribu"
         }
       ]
     },
@@ -157,6 +157,11 @@
     }
   ],
   "lepas": [
+    {
+      "id": "BDoVQhkXb9I",
+      "judul": "POV: Radio Ini Menyebut Namaku",
+      "panjang": true
+    },
     {
       "id": "x3GAqqHwMxc",
       "judul": "Koper Merah",

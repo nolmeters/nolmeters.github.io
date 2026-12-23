@@ -1,12 +1,12 @@
 {
   "channel": "@nolmeters",
-  "terbaru": "8sOLzkjcaZk",
+  "terbaru": "enzBvVcuZ6g",
   "seri": [
     {
       "nama": "Remedial",
       "warna": "#4a1030",
       "teks": "Gue remedial sendirian jam 11 malem. Tiap gue salah jawab, yang duduk di bangku belakang maju satu bangku.",
-      "tamat": false,
+      "tamat": true,
       "part": [
         {
           "no": 1,
@@ -16,20 +16,20 @@
             "huruf": "A",
             "teks": "kasih pulpennya"
           },
-          "tonton": "116 ribu"
+          "tonton": "122 ribu"
         },
         {
           "no": 2,
           "id": "8sOLzkjcaZk",
           "judul": "Tiap Malam Gue Remedial, Tapi Paginya Gue Lupa",
-          "tonton": "59 ribu"
+          "tonton": "63 ribu"
+        },
+        {
+          "no": 3,
+          "id": "enzBvVcuZ6g",
+          "judul": "Ternyata Pengawas Remedial Gue Itu..."
         }
-      ],
-      "vote": {
-        "A": "Jawab jujur",
-        "B": "Bilang nggak tau",
-        "C": "Lari ke gudang"
-      }
+      ]
     },
     {
       "nama": "Wajib Lapor",
@@ -45,7 +45,7 @@
             "huruf": "B",
             "teks": "baca bukunya dulu"
           },
-          "tonton": "235 ribu"
+          "tonton": "236 ribu"
         },
         {
           "no": 2,
@@ -55,13 +55,13 @@
             "huruf": "C",
             "teks": "kabur lewat jendela"
           },
-          "tonton": "67 ribu"
+          "tonton": "68 ribu"
         },
         {
           "no": 3,
           "id": "wAvl7T4s2Jc",
           "judul": "Ternyata Gue Udah Meninggal dari 2003",
-          "tonton": "54 ribu"
+          "tonton": "55 ribu"
         }
       ]
     },

@@ -7,7 +7,7 @@ const WARNA = ['#4a1030', '#0f3a34', '#3b2608', '#241d4a', '#16307a', '#0d2530']
 const norm = t => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const rapi = t => (t === t.toUpperCase() ? t.toLowerCase().replace(/(^|\s)\p{L}/gu, c => c.toUpperCase()) : t).trim();
 // Emoji huruf seperti 🅰 🅱 🅲 atau Ⓐ dibaca sebagai "A. "
-const huruf = t => t.replace(/([\u{1F170}-\u{1F172}]|[\u{1F150}-\u{1F152}]|[\u{1F130}-\u{1F132}]|[\u{24B6}-\u{24B8}])\u{FE0F}?[.):]?[ \t]*/gu, (_, c) => { const n = c.codePointAt(0); return 'ABC'[n < 0x3000 ? n - 0x24b6 : (n - 0x1f130) % 32] + '. '; });
+const huruf = t => t.replace(/([\u{1F170}-\u{1F173}]|[\u{1F150}-\u{1F153}]|[\u{1F130}-\u{1F133}]|[\u{24B6}-\u{24B9}])\u{FE0F}?[.):]?[ \t]*/gu, (_, c) => { const n = c.codePointAt(0); return 'ABCD'[n < 0x3000 ? n - 0x24b6 : (n - 0x1f130) % 32] + '. '; });
 const bersih = t => t.replace(/#[\p{L}\p{N}_]+/gu, '').replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
 
 // "Judul umpan | Nama Seri Part 3 TAMAT" -> { seri, no, tamat, umpan }
@@ -24,7 +24,7 @@ export function baca(judulAsli, seriAda) {
 // Kalimat pembuka dari deskripsi, tanpa tagar, link, pilihan A/B/C, dan daftar bab.
 // Seri baru: dua kalimat dari paragraf terpanjang. Video panjang: tiga kalimat dari paragraf pertama.
 export const ringkas = (ket, panjang) => {
-  const p = ket.split(/\n\s*\n/).filter(t => !/[#@]|https?:|^\s*\d+:\d\d|^[^\p{L}\p{N}\n]*[A-C][.):]/mu.test(huruf(t))).map(bersih).filter(t => t.length >= 40);
+  const p = ket.split(/\n\s*\n/).filter(t => !/[#@]|https?:|^\s*\d+:\d\d|^[^\p{L}\p{N}\n]*[A-D][.):]/mu.test(huruf(t))).map(bersih).filter(t => t.length >= 40);
   const isi = (panjang ? p : p.sort((a, b) => b.length - a.length))[0] ?? '';
   return (isi.match(/[^.!?]+[.!?]+/g) ?? [isi]).slice(0, panjang ? 3 : 2).join('').trim();
 };
@@ -59,10 +59,10 @@ export function gabung(data, video) {
 
 // Deskripsi part berisi "A. ... B. ... C. ..." (boleh pakai emoji huruf), dan deskripsi part berikutnya menyebut "Kalian milih A".
 export const opsi = ket => {
-  const o = Object.fromEntries([...huruf(ket).matchAll(/^[^\p{L}\p{N}\n]*([ABC])[.):]\s*(.+)$/gmu)].map(m => [m[1], bersih(m[2])]));
-  return o.A && o.B && o.C ? { A: o.A, B: o.B, C: o.C } : null;
+  const o = Object.fromEntries([...huruf(ket).matchAll(/^[^\p{L}\p{N}\n]*([A-D])[.):]\s*(.+)$/gmu)].map(m => [m[1], bersih(m[2])]));
+  return o.A && o.B && o.C ? { A: o.A, B: o.B, C: o.C, ...(o.D && { D: o.D }) } : null;
 };
-export const menang = teks => huruf(teks).match(/\b(?:kalian\s+(?:yang\s+|paling banyak\s+)?(?:milih|pilih|memilih)|menang(?:nya)?|hasil vote(?:\s+part\s*\d+)?)\s*:?\s+([ABC])\b(?!\s*(?:,|\/|atau)[\s,]*(?:atau\s+)?[ABC]\b)/i)?.[1].toUpperCase();
+export const menang = teks => huruf(teks).match(/\b(?:kalian\s+(?:yang\s+|paling banyak\s+)?(?:milih|pilih|memilih)|menang(?:nya)?|hasil vote(?:\s+part\s*\d+)?)\s*:?\s+([A-D])\b(?!\s*(?:,|\/|atau)[\s,]*(?:atau\s+)?[A-D]\b)/i)?.[1].toUpperCase();
 const kecil = t => t[0].toLowerCase() + t.slice(1);
 const jam = d => [Math.floor(d / 3600), Math.floor(d / 60) % 60, d % 60].filter((n, i) => i || n).map((n, i) => (i ? String(n).padStart(2, '0') : n)).join(':');
 export const bulat = n => (n >= 1e6 ? `${String(Math.floor(n / 1e5) / 10).replace('.', ',')} juta` : n >= 1e4 ? `${Math.floor(n / 1e3)} ribu` : '');

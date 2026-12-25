@@ -30,7 +30,7 @@
           "no": 1,
           "id": "N-gpE-gtRUc",
           "judul": "Toiletnya 2 Ribu, Kok Gue Ditagih 4 Ribu?",
-          "tonton": "268 ribu",
+          "tonton": "271 ribu",
           "pilih": {
             "huruf": "D",
             "teks": "ajak berantem"
@@ -40,7 +40,7 @@
           "no": 2,
           "id": "XoyaJ1yX21A",
           "judul": "Masuk Dua, Keluar Cuma Satu",
-          "tonton": "38 ribu",
+          "tonton": "39 ribu",
           "pilih": {
             "huruf": "A",
             "teks": "ajak dia keluar"
@@ -49,7 +49,8 @@
         {
           "no": 3,
           "id": "rD_oH4BGhcg",
-          "judul": "Ternyata Gue Bukan Dimas"
+          "judul": "Ternyata Gue Bukan Dimas",
+          "tonton": "11 ribu"
         }
       ]
     },
@@ -67,7 +68,7 @@
             "huruf": "A",
             "teks": "kasih pulpennya"
           },
-          "tonton": "240 ribu"
+          "tonton": "242 ribu"
         },
         {
           "no": 2,
@@ -83,7 +84,7 @@
           "no": 3,
           "id": "enzBvVcuZ6g",
           "judul": "Ternyata Pengawas Remedial Gue Itu...",
-          "tonton": "52 ribu"
+          "tonton": "53 ribu"
         }
       ]
     },
@@ -101,7 +102,7 @@
             "huruf": "B",
             "teks": "baca bukunya dulu"
           },
-          "tonton": "245 ribu"
+          "tonton": "246 ribu"
         },
         {
           "no": 2,

@@ -1,6 +1,6 @@
 {
   "channel": "@nolmeters",
-  "terbaru": "lwIYzsH1RCw",
+  "terbaru": "6rG4P__7mpM",
   "seri": [
     {
       "nama": "Aturan Jaga Malam",
@@ -11,13 +11,22 @@
         {
           "no": 1,
           "id": "lwIYzsH1RCw",
-          "judul": "HP-nya Mati, Tapi Dia Masih Ngechat"
+          "judul": "HP-nya Mati, Tapi Dia Masih Ngechat",
+          "pilih": {
+            "huruf": "B",
+            "teks": "chat: lari ke kelas 3"
+          }
+        },
+        {
+          "no": 2,
+          "id": "6rG4P__7mpM",
+          "judul": "Pintunya Nggak Ada Kunci, Dia Sudah di Depan"
         }
       ],
       "vote": {
-        "A": "Telepon: diam di meja",
-        "B": "Chat: lari ke kelas 3",
-        "C": "Kabur ke gerbang"
+        "A": "Nyalain lagi lampunya",
+        "B": "Pakai seragamnya",
+        "C": "Tulis aturan kelima"
       }
     },
     {
@@ -50,7 +59,7 @@
           "no": 3,
           "id": "rD_oH4BGhcg",
           "judul": "Ternyata Gue Bukan Dimas",
-          "tonton": "36 ribu"
+          "tonton": "37 ribu"
         }
       ]
     },

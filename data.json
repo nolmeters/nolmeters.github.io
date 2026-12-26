@@ -1,6 +1,6 @@
 {
   "channel": "@nolmeters",
-  "terbaru": "fpDPbXNKlso",
+  "terbaru": "hlgZcPCBwVA",
   "seri": [
     {
       "nama": "Aturan Jaga Malam",
@@ -53,7 +53,7 @@
           "no": 2,
           "id": "XoyaJ1yX21A",
           "judul": "Masuk Dua, Keluar Cuma Satu",
-          "tonton": "43 ribu",
+          "tonton": "44 ribu",
           "pilih": {
             "huruf": "A",
             "teks": "ajak dia keluar"
@@ -63,7 +63,7 @@
           "no": 3,
           "id": "rD_oH4BGhcg",
           "judul": "Ternyata Gue Bukan Dimas",
-          "tonton": "57 ribu"
+          "tonton": "58 ribu"
         }
       ]
     },
@@ -227,6 +227,10 @@
     }
   ],
   "lepas": [
+    {
+      "id": "hlgZcPCBwVA",
+      "judul": "Ibu Lagi di Telepon. Terus yang di Depan Pintu Siapa?"
+    },
     {
       "id": "R0IXFE_acQI",
       "judul": "JANGAN Kabur dari Tukang Parkir. Dia Tahu Kamar Lo di Mana",

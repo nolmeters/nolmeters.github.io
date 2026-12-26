@@ -24,7 +24,8 @@
           "pilih": {
             "huruf": "A",
             "teks": "nyalain lagi lampunya"
-          }
+          },
+          "tonton": "10 ribu"
         },
         {
           "no": 3,
@@ -43,7 +44,7 @@
           "no": 1,
           "id": "N-gpE-gtRUc",
           "judul": "Toiletnya 2 Ribu, Kok Gue Ditagih 4 Ribu?",
-          "tonton": "294 ribu",
+          "tonton": "295 ribu",
           "pilih": {
             "huruf": "D",
             "teks": "ajak berantem"
@@ -63,7 +64,7 @@
           "no": 3,
           "id": "rD_oH4BGhcg",
           "judul": "Ternyata Gue Bukan Dimas",
-          "tonton": "64 ribu"
+          "tonton": "65 ribu"
         }
       ]
     },
@@ -229,7 +230,8 @@
   "lepas": [
     {
       "id": "hlgZcPCBwVA",
-      "judul": "Ibu Lagi di Telepon. Terus yang di Depan Pintu Siapa?"
+      "judul": "Ibu Lagi di Telepon. Terus yang di Depan Pintu Siapa?",
+      "tonton": "12 ribu"
     },
     {
       "id": "R0IXFE_acQI",

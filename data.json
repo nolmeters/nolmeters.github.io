@@ -1,7 +1,20 @@
 {
   "channel": "@nolmeters",
-  "terbaru": "hlgZcPCBwVA",
+  "terbaru": "e7ZvxRh1ze4",
   "seri": [
+    {
+      "nama": "Nikahannya Besok",
+      "warna": "#241d4a",
+      "teks": "Kalian pilih B, jadi Bayu buka pintunya. Ibu beneran berdiri di depan.",
+      "tamat": false,
+      "part": [
+        {
+          "no": 2,
+          "id": "e7ZvxRh1ze4",
+          "judul": "HP Ibu Ketinggalan di Dapur. Terus yang Nelepon Siapa?"
+        }
+      ]
+    },
     {
       "nama": "Aturan Jaga Malam",
       "warna": "#3b2608",

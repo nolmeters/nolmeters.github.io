@@ -1,12 +1,12 @@
 {
   "channel": "@nolmeters",
-  "terbaru": "6rG4P__7mpM",
+  "terbaru": "fpDPbXNKlso",
   "seri": [
     {
       "nama": "Aturan Jaga Malam",
       "warna": "#3b2608",
       "teks": "Tulis hurufnya di komentar. Yang paling banyak dipilih jadi Part 2.",
-      "tamat": false,
+      "tamat": true,
       "part": [
         {
           "no": 1,
@@ -20,14 +20,18 @@
         {
           "no": 2,
           "id": "6rG4P__7mpM",
-          "judul": "Pintunya Nggak Ada Kunci, Dia Sudah di Depan"
+          "judul": "Pintunya Nggak Ada Kunci, Dia Sudah di Depan",
+          "pilih": {
+            "huruf": "A",
+            "teks": "nyalain lagi lampunya"
+          }
+        },
+        {
+          "no": 3,
+          "id": "fpDPbXNKlso",
+          "judul": "Pilihan kalian nentuin endingnya"
         }
-      ],
-      "vote": {
-        "A": "Nyalain lagi lampunya",
-        "B": "Pakai seragamnya",
-        "C": "Tulis aturan kelima"
-      }
+      ]
     },
     {
       "nama": "Yang Masuk Berdua",
@@ -59,7 +63,7 @@
           "no": 3,
           "id": "rD_oH4BGhcg",
           "judul": "Ternyata Gue Bukan Dimas",
-          "tonton": "56 ribu"
+          "tonton": "57 ribu"
         }
       ]
     },

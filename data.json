@@ -1,18 +1,23 @@
 {
   "channel": "@nolmeters",
-  "terbaru": "e7ZvxRh1ze4",
+  "terbaru": "TcS0jdiEvq0",
   "seri": [
     {
       "nama": "Nikahannya Besok",
       "warna": "#241d4a",
       "teks": "Kalian pilih B, jadi Bayu buka pintunya. Ibu beneran berdiri di depan.",
-      "tamat": false,
+      "tamat": true,
       "part": [
         {
           "no": 2,
           "id": "e7ZvxRh1ze4",
           "judul": "HP Ibu Ketinggalan di Dapur. Terus yang Nelepon Siapa?",
           "tonton": "35 ribu"
+        },
+        {
+          "no": 3,
+          "id": "TcS0jdiEvq0",
+          "judul": "Jangan Angkat Telepon dari Ibu"
         }
       ]
     },

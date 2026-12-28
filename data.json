@@ -1,7 +1,25 @@
 {
   "channel": "@nolmeters",
-  "terbaru": "OrrkpiFDy6o",
+  "terbaru": "zC23oz40Ckk",
   "seri": [
+    {
+      "nama": "Balikin Rantang",
+      "warna": "#4a1030",
+      "teks": "\"Besok malem saya ke sini lagi. Tapi yang bukain pintu...",
+      "tamat": false,
+      "part": [
+        {
+          "no": 2,
+          "id": "zC23oz40Ckk",
+          "judul": "Kenapa dia larang gue nyalain korek?"
+        }
+      ],
+      "vote": {
+        "A": "Ikut dia keluar",
+        "B": "Ke dapur",
+        "C": "Tidur lagi"
+      }
+    },
     {
       "nama": "Nikahannya Besok",
       "warna": "#241d4a",

@@ -1,7 +1,20 @@
 {
   "channel": "@nolmeters",
-  "terbaru": "zC23oz40Ckk",
+  "terbaru": "uAZzc2SWPOw",
   "seri": [
+    {
+      "nama": "Part 3",
+      "warna": "#0f3a34",
+      "teks": "Kalian milih A: ikut dia keluar. Ternyata itu yang bikin Yogi masih bisa buka pintu besok malemnya.",
+      "tamat": true,
+      "part": [
+        {
+          "no": 3,
+          "id": "uAZzc2SWPOw",
+          "judul": "Dia Nagih Rantang yang Baru Gue Pinjem Besok"
+        }
+      ]
+    },
     {
       "nama": "Balikin Rantang",
       "warna": "#4a1030",

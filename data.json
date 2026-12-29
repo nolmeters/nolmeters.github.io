@@ -1,7 +1,25 @@
 {
   "channel": "@nolmeters",
-  "terbaru": "uAZzc2SWPOw",
+  "terbaru": "1nH6OfXAltk",
   "seri": [
+    {
+      "nama": "Cuma Kurir",
+      "warna": "#3b2608",
+      "teks": "Kalau kamu jadi Ilham, buka helmnya sekarang atau diam dulu?",
+      "tamat": false,
+      "part": [
+        {
+          "no": 1,
+          "id": "Y1ZOTgQpdSw",
+          "judul": "Paket Ini Atas Nama Istriku, Alamatnya Bukan Rumah Kami"
+        },
+        {
+          "no": 2,
+          "id": "1nH6OfXAltk",
+          "judul": "Bajuku Ukuran M. Paket Istriku Kemeja XL."
+        }
+      ]
+    },
     {
       "nama": "Part 3",
       "warna": "#0f3a34",

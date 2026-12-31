@@ -1,6 +1,6 @@
 {
   "channel": "@nolmeters",
-  "terbaru": "o3Y6Zz3aTI0",
+  "terbaru": "2YzPL_rADIk",
   "seri": [
     {
       "nama": "Cuman Kurir",
@@ -51,8 +51,8 @@
         },
         {
           "no": 9,
-          "id": "o3Y6Zz3aTI0",
-          "judul": "Yang ngirim semua paket itu ternyata dia."
+          "id": "2YzPL_rADIk",
+          "judul": "Paket terakhir buat istriku."
         }
       ]
     },
@@ -336,6 +336,14 @@
     }
   ],
   "lepas": [
+    {
+      "id": "EBrvV_EWBio",
+      "judul": "Aku Kurir, dan Penerima Paketnya Istriku Sendiri",
+      "panjang": true,
+      "no": 1,
+      "durasi": "11:57",
+      "teks": "Ilham nganter paket atas nama istrinya, ke rumah laki-laki lain. Istrinya nggak sadar siapa yang ada di balik helm itu."
+    },
     {
       "id": "3ZLak5ICqeg",
       "judul": "Istriku Selingkuh. Yang Minta Maaf Malah Aku."

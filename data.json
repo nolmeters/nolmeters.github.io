@@ -1,7 +1,25 @@
 {
   "channel": "@nolmeters",
-  "terbaru": "1sm2Fj1J2f8",
+  "terbaru": "o3Y6Zz3aTI0",
   "seri": [
+    {
+      "nama": "Cuman Kurir",
+      "warna": "#241d4a",
+      "teks": "Istriku Nitipin Sertifikat Rumahku ke Kurir. Kurirnya Aku.",
+      "tamat": false,
+      "part": [
+        {
+          "no": 7,
+          "id": "x6WNW6X3w1U",
+          "judul": "Istriku Nitipin Sertifikat Rumahku ke Kurir. Kurirnya Aku."
+        },
+        {
+          "no": 8,
+          "id": "-uwG3vBiXX4",
+          "judul": "Istriku nyariin paketnya. Paketnya di jok motorku."
+        }
+      ]
+    },
     {
       "nama": "Cuma Kurir",
       "warna": "#3b2608",
@@ -30,6 +48,11 @@
           "id": "1sm2Fj1J2f8",
           "judul": "Istriku Nunggu Aku Tidur, Lalu Buka Lemari",
           "tonton": "14 ribu"
+        },
+        {
+          "no": 9,
+          "id": "o3Y6Zz3aTI0",
+          "judul": "Yang ngirim semua paket itu ternyata dia."
         }
       ]
     },
